@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solarpunk Estates — From Soil to Sunlight</title>
+  <meta name="description" content="From soil to sunlight — building one billion regenerative homes. Regenerative coliving, rent-to-own pathways, and a new self-sufficient civilization. Beyond 100% sustainable → regenerative.">
+
+  <meta property="og:title" content="Solarpunk Estates — From Soil to Sunlight">
+  <meta property="og:description" content="Building one billion regenerative homes. Regenerative coliving, rent-to-own, and a new self-sufficient civilization.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://solarpunkestates.org">
+  <meta property="og:image" content="https://solarpunkestates.org/images/logo.png">
+  <meta name="theme-color" content="#04140c">
+
+  <link rel="icon" type="image/png" href="images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg:        #04140c;
+      --bg-2:      #02100a;
+      --ink:       #eafff1;
+      --ink-soft:  #a9d8bd;
+      --ink-dim:   #6f9a82;
+      --green:     #46f08a;   /* neon leaf */
+      --green-2:   #b6ff3c;   /* lime */
+      --sun:       #ffb022;   /* sunflower */
+      --sun-2:     #ffd45e;   /* bright gold */
+      --teal:      #2ee6d6;   /* portal cyan */
+      --line:      rgba(70, 240, 138, 0.16);
+      --line-2:    rgba(70, 240, 138, 0.34);
+      --card:      rgba(12, 38, 24, 0.55);
+      --card-2:    rgba(10, 30, 19, 0.78);
+      --maxw:      1160px;
+      --font-display: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-sans:    "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      background:
+        radial-gradient(120% 80% at 50% -8%, rgba(255, 176, 34, 0.10), transparent 50%),
+        radial-gradient(90% 70% at 80% 20%, rgba(46, 230, 214, 0.07), transparent 55%),
+        var(--bg);
+    }
+
+    body {
+      font-family: var(--font-sans);
+      color: var(--ink);
+      line-height: 1.65;
+      background: transparent;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img, svg { display: block; max-width: 100%; }
+    h1, h2, h3 { font-family: var(--font-display); line-height: 1.08; letter-spacing: -0.01em; font-weight: 700; }
+
+    .shell { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+
+    .eyebrow {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--green);
+    }
+
+    /* ---------- nav ---------- */
+    .nav {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(12px);
+      background: linear-gradient(180deg, rgba(2,16,10,0.92), rgba(2,16,10,0.6));
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 66px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-family: var(--font-display); font-weight: 700; letter-spacing: 0.02em; }
+    .brand img { width: 38px; height: 38px; border-radius: 9px; }
+    .brand span { font-size: 1.02rem; }
+    .brand b { color: var(--sun); }
+    .nav-links { display: flex; gap: 26px; align-items: center; }
+    .nav-links a { font-size: 0.92rem; color: var(--ink-soft); transition: color .2s; }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-cta {
+      font-family: var(--font-display); font-weight: 600; font-size: 0.88rem;
+      padding: 9px 18px; border-radius: 999px;
+      background: var(--green); color: #042012 !important;
+      transition: transform .15s, box-shadow .2s;
+    }
+    .nav-cta:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(70,240,138,0.28); }
+    .nav-toggle { display: none; background: none; border: 1px solid var(--line-2); color: var(--ink); border-radius: 9px; padding: 7px 11px; font-size: 1.1rem; cursor: pointer; }
+
+    /* ---------- buttons ---------- */
+    .button {
+      display: inline-flex; align-items: center; gap: 9px;
+      font-family: var(--font-display); font-weight: 600; font-size: 0.98rem;
+      padding: 14px 26px; border-radius: 999px; cursor: pointer; border: 1px solid transparent;
+      transition: transform .15s, box-shadow .25s, background .2s;
+    }
+    .button-primary { background: linear-gradient(135deg, var(--green), var(--green-2)); color: #042012; }
+    .button-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(70,240,138,0.32); }
+    .button-ghost { background: transparent; border-color: var(--line-2); color: var(--ink); }
+    .button-ghost:hover { border-color: var(--green); color: var(--green); transform: translateY(-2px); }
+    .button-sun { background: linear-gradient(135deg, var(--sun), var(--sun-2)); color: #2a1700; }
+    .button-sun:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(255,176,34,0.32); }
+
+    /* ---------- hero ---------- */
+    .hero { position: relative; padding: 70px 0 90px; overflow: hidden; }
+    .hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 56px; align-items: center; }
+    .hero h1 { font-size: clamp(2.6rem, 6vw, 4.5rem); margin: 18px 0 0; }
+    .hero h1 .grad {
+      background: linear-gradient(100deg, var(--sun-2), var(--green-2));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .hero .lead { font-size: clamp(1.05rem, 2vw, 1.28rem); color: var(--ink-soft); margin-top: 22px; max-width: 34ch; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
+    .hero-tag { margin-top: 30px; font-family: var(--font-display); font-weight: 600; color: var(--ink-dim); font-size: 0.9rem; letter-spacing: 0.04em; }
+    .hero-tag b { color: var(--green); }
+    .hero-art { position: relative; }
+    .hero-art img { width: 100%; border-radius: 24px; }
+    .hero-glow { position: absolute; inset: -14%; z-index: -1; background: radial-gradient(circle at 50% 45%, rgba(255,176,34,0.30), transparent 62%); filter: blur(8px); }
+
+    /* ---------- section frame ---------- */
+    section { padding: 78px 0; }
+    .section-head { max-width: 720px; margin-bottom: 46px; }
+    .section-head h2 { font-size: clamp(1.9rem, 4vw, 2.9rem); margin-top: 14px; }
+    .section-head p { color: var(--ink-soft); margin-top: 16px; font-size: 1.08rem; }
+    .center { text-align: center; margin-left: auto; margin-right: auto; }
+
+    /* ---------- manifesto ---------- */
+    .manifesto { background: linear-gradient(180deg, transparent, rgba(70,240,138,0.04), transparent); }
+    .pillars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .pillar {
+      background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 30px 26px;
+      transition: transform .2s, border-color .2s;
+    }
+    .pillar:hover { transform: translateY(-4px); border-color: var(--line-2); }
+    .pillar .num { font-family: var(--font-display); font-size: 0.85rem; letter-spacing: 0.2em; color: var(--sun); }
+    .pillar h3 { font-size: 1.32rem; margin: 12px 0 10px; }
+    .pillar p { color: var(--ink-soft); font-size: 0.98rem; }
+
+    /* ---------- split feature ---------- */
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+    .split.rev .split-media { order: 2; }
+    .split-media img { width: 100%; border-radius: 20px; border: 1px solid var(--line); }
+    .checklist { list-style: none; margin-top: 24px; display: grid; gap: 14px; }
+    .checklist li { display: flex; gap: 13px; align-items: flex-start; }
+    .checklist .ic { flex: 0 0 auto; width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; background: rgba(70,240,138,0.14); color: var(--green); font-size: 0.85rem; margin-top: 2px; }
+    .checklist b { color: var(--ink); font-weight: 600; }
+    .checklist span { color: var(--ink-soft); }
+
+    /* ---------- triple chips ---------- */
+    .chips { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+    .chip { font-family: var(--font-display); font-weight: 600; font-size: 0.86rem; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line-2); color: var(--green); }
+    .chip.sun { color: var(--sun); border-color: rgba(255,176,34,0.4); }
+    .chip.teal { color: var(--teal); border-color: rgba(46,230,214,0.4); }
+
+    /* ---------- room / offer ---------- */
+    .offer { background: linear-gradient(180deg, rgba(255,176,34,0.05), transparent 40%); }
+    .offer-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 48px; align-items: center; }
+    .offer-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .offer-photos img { width: 100%; height: 100%; object-fit: cover; border-radius: 16px; border: 1px solid var(--line); aspect-ratio: 4/3; }
+    .specs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 26px; }
+    .spec { background: var(--card-2); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+    .spec .k { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; color: var(--sun-2); }
+    .spec .v { color: var(--ink-soft); font-size: 0.92rem; margin-top: 2px; }
+
+    /* ---------- projects ---------- */
+    .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .project { position: relative; border-radius: 20px; overflow: hidden; border: 1px solid var(--line); min-height: 320px; display: flex; align-items: flex-end; }
+    .project img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+    .project:hover img { transform: scale(1.05); }
+    .project .veil { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(2,16,10,0.92) 8%, rgba(2,16,10,0.1) 60%); }
+    .project .body { position: relative; padding: 28px; }
+    .project h3 { font-size: 1.5rem; }
+    .project p { color: var(--ink-soft); margin-top: 8px; font-size: 0.96rem; }
+    .project .tag { font-family: var(--font-display); font-size: 0.74rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--green-2); }
+
+    /* ---------- recruit ---------- */
+    .recruit { background: linear-gradient(180deg, transparent, rgba(70,240,138,0.05)); }
+    .recruit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
+    .roles { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+    .role { font-family: var(--font-display); font-weight: 500; font-size: 0.9rem; padding: 9px 16px; border-radius: 10px; border: 1px solid var(--line-2); background: var(--card); color: var(--ink-soft); transition: .2s; }
+    .role:hover { color: var(--green); border-color: var(--green); }
+    .recruit-media img { border-radius: 20px; border: 1px solid var(--line); width: 100%; }
+
+    /* ---------- signup ---------- */
+    .signup { text-align: center; }
+    .signup form { display: flex; gap: 12px; max-width: 480px; margin: 28px auto 0; flex-wrap: wrap; justify-content: center; }
+    .signup input {
+      flex: 1; min-width: 240px; padding: 14px 18px; border-radius: 999px;
+      background: var(--card-2); border: 1px solid var(--line-2); color: var(--ink);
+      font-family: var(--font-sans); font-size: 1rem;
+    }
+    .signup input::placeholder { color: var(--ink-dim); }
+    .signup input:focus { outline: none; border-color: var(--green); }
+    .signup .note { color: var(--ink-dim); font-size: 0.86rem; margin-top: 16px; }
+
+    /* ---------- footer ---------- */
+    footer { border-top: 1px solid var(--line); padding: 54px 0 40px; }
+    .foot-grid { display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap; }
+    .foot-brand { display: flex; align-items: center; gap: 12px; }
+    .foot-brand img { width: 46px; height: 46px; border-radius: 10px; }
+    .foot-links { display: flex; gap: 22px; flex-wrap: wrap; }
+    .foot-links a { color: var(--ink-soft); font-size: 0.92rem; transition: color .2s; }
+    .foot-links a:hover { color: var(--green); }
+    .foot-note { color: var(--ink-dim); font-size: 0.82rem; margin-top: 24px; }
+    .foot-note a { color: var(--sun); }
+
+    /* ---------- reveal ---------- */
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+    .delay-1 { transition-delay: .08s; } .delay-2 { transition-delay: .16s; } .delay-3 { transition-delay: .24s; }
+
+    /* ---------- responsive ---------- */
+    @media (max-width: 900px) {
+      .hero-grid, .split, .offer-grid, .recruit-grid { grid-template-columns: 1fr; gap: 36px; }
+      .hero-art { order: -1; }
+      .split.rev .split-media { order: 0; }
+      .pillars, .projects { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .nav-toggle { display: block; }
+      .nav-links.open {
+        display: flex; flex-direction: column; position: absolute; top: 66px; left: 0; right: 0;
+        background: var(--bg-2); border-bottom: 1px solid var(--line); padding: 18px 24px; gap: 18px;
+      }
+    }
+    @media (max-width: 560px) {
+      .specs { grid-template-columns: 1fr; }
+      .offer-photos { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============ NAV ============ -->
+  <nav class="nav">
+    <div class="shell nav-inner">
+      <a class="brand" href="#top">
+        <img src="images/logo.png" alt="Solarpunk Estates logo">
+        <span>Solarpunk <b>Estates</b></span>
+      </a>
+      <div class="nav-links" id="navlinks">
+        <a href="#coliving">Coliving</a>
+        <a href="#spaces">Spaces</a>
+        <a href="#regenhands">Climate Jobs</a>
+        <a href="#rent">Room for Rent</a>
+        <a href="#projects">Projects</a>
+        <a class="nav-cta" href="#join">Join us</a>
+      </div>
+      <button class="nav-toggle" id="navtoggle" aria-label="Toggle menu">☰</button>
+    </div>
+  </nav>
+
+  <!-- ============ HERO ============ -->
+  <header class="hero" id="top">
+    <div class="shell hero-grid">
+      <div>
+        <span class="eyebrow reveal">From soil to sunlight</span>
+        <h1 class="reveal delay-1">Building <span class="grad">one billion</span> regenerative homes.</h1>
+        <p class="lead reveal delay-2">Regenerative coliving, rent-to-own pathways, and a new self-sufficient civilization — rooted in nature, powered by the sun.</p>
+        <div class="hero-actions reveal delay-3">
+          <a class="button button-primary" href="#rent">Rent a room →</a>
+          <a class="button button-ghost" href="#join">Join the movement</a>
+        </div>
+        <p class="hero-tag reveal delay-3">Beyond 100% sustainable <b>→ regenerative</b></p>
+      </div>
+      <div class="hero-art reveal delay-2">
+        <div class="hero-glow"></div>
+        <img src="images/logo.png" alt="Solarpunk Estates — fox, sunflower and rabbit emblem">
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ MANIFESTO ============ -->
+  <section class="manifesto" id="manifesto">
+    <div class="shell">
+      <div class="section-head center reveal">
+        <span class="eyebrow">The mission</span>
+        <h2>Building a new self-sufficient civilization.</h2>
+        <p>The old system already won the old game. So we stopped playing it — and started building the world we actually want to live in.</p>
+      </div>
+      <div class="pillars">
+        <div class="pillar reveal">
+          <div class="num">01</div>
+          <h3>Be the change</h3>
+          <p>Be the change you want to see. We don't wait for permission — we plant, build, and regenerate now.</p>
+        </div>
+        <div class="pillar reveal delay-1">
+          <div class="num">02</div>
+          <h3>Mind your own business</h3>
+          <p>Own your space, your work, and your future. Independence over dependence, sovereignty over rent-seeking.</p>
+        </div>
+        <div class="pillar reveal delay-2">
+          <div class="num">03</div>
+          <h3>Play a new game</h3>
+          <p>The system won — so now we play a new one. Regeneration, abundance, and community as the win condition.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ COLIVING ============ -->
+  <section id="coliving">
+    <div class="shell split">
+      <div class="split-media reveal">
+        <img src="images/coliving.png" alt="Regenerative coliving infographic">
+      </div>
+      <div class="reveal delay-1">
+        <span class="eyebrow">Regenerative coliving</span>
+        <h2 style="font-size:clamp(1.9rem,4vw,2.7rem);margin-top:12px;">Neighborhoods that come back to life.</h2>
+        <ul class="checklist">
+          <li><span class="ic">✓</span><div><b>Activate empty buildings</b> <span>— community-first housing in spaces left behind.</span></div></li>
+          <li><span class="ic">✓</span><div><b>Rent-to-own pathway</b> <span>— residents become owners, not perpetual tenants.</span></div></li>
+          <li><span class="ic">✓</span><div><b>Solar · gardens · shared spaces</b> <span>— coworking, culture, and a local economy.</span></div></li>
+          <li><span class="ic">✓</span><div><b>Consent culture</b> <span>— respect, boundaries, and trust by default.</span></div></li>
+          <li><span class="ic">✓</span><div><b>Cities regenerate</b> <span>— from one home to a whole neighborhood.</span></div></li>
+        </ul>
+        <p class="hero-tag"><b>We win when we all win.</b></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SPACES ============ -->
+  <section id="spaces">
+    <div class="shell split rev">
+      <div class="split-media reveal">
+        <img src="images/slide-08.png" alt="I improve spaces — solar mobile workshop">
+      </div>
+      <div class="reveal delay-1">
+        <span class="eyebrow">I improve spaces</span>
+        <h2 style="font-size:clamp(1.9rem,4vw,2.7rem);margin-top:12px;">Private. Public. Planetary.</h2>
+        <p style="color:var(--ink-soft);margin-top:16px;">Gardening, space improvement, and community-focused builds — sustainable by design, solar-powered, and weatherproof in every season. We turn neglected spaces into beautiful, productive, regenerative ones.</p>
+        <div class="chips">
+          <span class="chip">Sustainable design</span>
+          <span class="chip sun">Solar-powered</span>
+          <span class="chip teal">All-weather</span>
+          <span class="chip">Mobile coworking</span>
+          <span class="chip sun">Beauty & impact</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ REGENHANDS / CLIMATE JOBS ============ -->
+  <section id="regenhands">
+    <div class="shell split">
+      <div class="split-media reveal">
+        <img src="images/handshake.png" alt="Planetary regeneration and climate jobs meets AI technological unemployment">
+      </div>
+      <div class="reveal delay-1">
+        <span class="eyebrow">Climate jobs</span>
+        <h2 style="font-size:clamp(1.9rem,4vw,2.7rem);margin-top:12px;">Planetary regeneration meets the AI jobs shift.</h2>
+        <p style="color:var(--ink-soft);margin-top:16px;">As AI reshapes work, the planet needs millions of hands. We connect people facing technological unemployment with meaningful, regenerative climate work — building, growing, and restoring.</p>
+        <div class="chips">
+          <span class="chip">Regenerate</span>
+          <span class="chip sun">Build</span>
+          <span class="chip teal">Refurbish</span>
+          <span class="chip">Hack</span>
+          <span class="chip sun">Grow</span>
+        </div>
+        <div class="hero-actions" style="margin-top:26px;">
+          <a class="button button-ghost" href="https://regenhands.com" target="_blank" rel="noopener">RegenHands.com →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ROOM FOR RENT ============ -->
+  <section class="offer" id="rent">
+    <div class="shell">
+      <div class="section-head reveal">
+        <span class="eyebrow">Open for business · Room for rent</span>
+        <h2>Live better. Build · grow · learn.</h2>
+        <p>A room in a conscious-living home in South East London. Peaceful location, great connections, and a community that builds a better future together.</p>
+      </div>
+      <div class="offer-grid">
+        <div class="reveal">
+          <div class="offer-photos">
+            <img src="images/slide-12.png" alt="Room interior with desk and bed">
+            <img src="images/slide-13.png" alt="Garden cabin studio">
+          </div>
+        </div>
+        <div class="reveal delay-1">
+          <div class="specs">
+            <div class="spec"><div class="k">£700</div><div class="v">Baseline / month — bills included</div></div>
+            <div class="spec"><div class="k">SE12 9AJ</div><div class="v">South East London · peaceful</div></div>
+            <div class="spec"><div class="k">Grow</div><div class="v">Learn & share skills, create abundance</div></div>
+            <div class="spec"><div class="k">Community</div><div class="v">Conscious living, stronger connections</div></div>
+          </div>
+          <div class="hero-actions" style="margin-top:26px;">
+            <a class="button button-sun" href="#join">Enquire about a room</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROJECTS ============ -->
+  <section id="projects">
+    <div class="shell">
+      <div class="section-head reveal">
+        <span class="eyebrow">Build to own · Build together</span>
+        <h2>Our projects.</h2>
+        <p>We invite our friends and community to come and build something unique. One rabbit hole, endless possibilities.</p>
+      </div>
+      <div class="projects">
+        <article class="project reveal">
+          <img src="images/slide-14.png" alt="Trash House Project">
+          <div class="veil"></div>
+          <div class="body">
+            <span class="tag">Reclaim · Reimagine · Return</span>
+            <h3>Trash House Project</h3>
+            <p>Build from waste, build together. Turning what's discarded into homes worth living in.</p>
+          </div>
+        </article>
+        <article class="project reveal delay-1">
+          <img src="images/slide-15.png" alt="Rabbit Hole Project">
+          <div class="veil"></div>
+          <div class="body">
+            <span class="tag">Collaborate · Create · Belong</span>
+            <h3>Rabbit Hole Project</h3>
+            <p>Come down the rabbit hole and build something unique with us. Build to own, build together.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RECRUIT ============ -->
+  <section class="recruit" id="recruit">
+    <div class="shell recruit-grid">
+      <div class="reveal">
+        <span class="eyebrow">We need you</span>
+        <h2 style="font-size:clamp(1.9rem,4vw,2.7rem);margin-top:12px;">We're looking for people who tick many boxes.</h2>
+        <p style="color:var(--ink-soft);margin-top:16px;">Builders, dreamers, and doers of every kind. If you add value and want to be part of something regenerative, there's a place for you here.</p>
+        <div class="roles">
+          <span class="role">Regen</span>
+          <span class="role">Eco</span>
+          <span class="role">Hacker</span>
+          <span class="role">Entrepreneur</span>
+          <span class="role">Visionary</span>
+          <span class="role">Journalist / Media</span>
+          <span class="role">Lawyer</span>
+          <span class="role">Carpenter</span>
+          <span class="role">Chef</span>
+          <span class="role">Athlete / Trainer</span>
+          <span class="role">+ Your own box</span>
+        </div>
+        <div class="hero-actions" style="margin-top:28px;">
+          <a class="button button-primary" href="#join">Count me in →</a>
+        </div>
+      </div>
+      <div class="recruit-media reveal delay-1">
+        <img src="images/weneedyou.png" alt="We need you — Solarpunk Estates">
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ JOIN / SIGNUP ============ -->
+  <section class="signup" id="join">
+    <div class="shell">
+      <div class="section-head center reveal">
+        <span class="eyebrow">Join the movement</span>
+        <h2>Plant a seed with us.</h2>
+        <p>Whether you want a room, want to build, or just want to follow along — drop your email and we'll be in touch.</p>
+      </div>
+      <form class="reveal delay-1" action="https://formspree.io/f/mzdqwgby" method="POST">
+        <input type="hidden" name="source" value="solarpunkestates">
+        <input type="email" name="email" placeholder="you@example.com" required aria-label="Email address">
+        <button class="button button-primary" type="submit">Join →</button>
+      </form>
+      <p class="note reveal delay-2">Or find us on social: <a href="https://instagram.com/solarpunkestates" target="_blank" rel="noopener" style="color:var(--green)">@SolarpunkEstates</a></p>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer>
+    <div class="shell">
+      <div class="foot-grid">
+        <div class="foot-brand">
+          <img src="images/logo.png" alt="Solarpunk Estates">
+          <div>
+            <div style="font-family:var(--font-display);font-weight:700;">Solarpunk Estates</div>
+            <div style="color:var(--ink-dim);font-size:0.85rem;">From soil to sunlight 🌻</div>
+          </div>
+        </div>
+        <div class="foot-links">
+          <a href="#coliving">Coliving</a>
+          <a href="#rent">Room for Rent</a>
+          <a href="#projects">Projects</a>
+          <a href="#join">Join us</a>
+          <a href="https://regenhands.com" target="_blank" rel="noopener">RegenHands</a>
+          <a href="https://instagram.com/solarpunkestates" target="_blank" rel="noopener">Instagram</a>
+        </div>
+      </div>
+      <p class="foot-note">© <span id="year">2026</span> Solarpunk Estates · Building one billion regenerative homes. A sister project of <a href="https://moneyfromthefuture.com" target="_blank" rel="noopener">Money From The Future</a>.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile nav
+    var toggle = document.getElementById('navtoggle');
+    var links = document.getElementById('navlinks');
+    toggle.addEventListener('click', function () { links.classList.toggle('open'); });
+    links.addEventListener('click', function (e) { if (e.target.tagName === 'A') links.classList.remove('open'); });
+
+    // Scroll reveal
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.reveal').forEach(function (el) { io.observe(el); });
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
