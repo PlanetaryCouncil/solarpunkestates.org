@@ -117,7 +117,7 @@
     .hero-tag { margin-top: 30px; font-family: var(--font-display); font-weight: 600; color: var(--ink-dim); font-size: 0.9rem; letter-spacing: 0.04em; }
     .hero-tag b { color: #075eb8; }
     .hero-art { position: relative; }
-    .hero-art img:not(.ai-badge) { width: 100%; border-radius: 24px; }
+    .hero-art img { width: 100%; border-radius: 24px; }
     .hero-glow { position: absolute; inset: -14%; z-index: -1; background: radial-gradient(circle at 50% 45%, rgba(10,124,255,0.14), transparent 62%); }
 
     /* ---------- section frame ---------- */
@@ -142,7 +142,7 @@
     /* ---------- split feature ---------- */
     .split { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
     .split.rev .split-media { order: 2; }
-    .split-media img:not(.ai-badge) { width: 100%; border-radius: 20px; border: 1px solid var(--line); }
+    .split-media img { width: 100%; border-radius: 20px; border: 1px solid var(--line); }
     .checklist { list-style: none; margin-top: 24px; display: grid; gap: 14px; }
     .checklist li { display: flex; gap: 13px; align-items: flex-start; }
     .checklist .ic { flex: 0 0 auto; width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; background: rgba(10,124,255,0.12); color: var(--green); font-size: 0.85rem; margin-top: 2px; }
@@ -157,18 +157,22 @@
     /* ---------- room / offer ---------- */
     .offer { background: transparent; }
     .offer-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 48px; align-items: center; }
-    .offer-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    .offer-photos .shot > img:not(.ai-badge) { width: 100%; height: 100%; object-fit: cover; border-radius: 16px; border: 1px solid var(--line); aspect-ratio: 4/3; }
+    .offer-photos { position: relative; }
+    .offer-photos img:not(.ai-badge) { width: 100%; height: 100%; object-fit: cover; border-radius: 16px; border: 1px solid var(--line); aspect-ratio: 4/3; }
+    .ai-badge {
+      position: absolute; right: 12px; bottom: 12px; width: min(44%, 210px); height: auto;
+      pointer-events: none; filter: drop-shadow(0 4px 10px rgba(0,0,0,.28));
+    }
     .specs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 26px; }
     .spec { background: var(--card-2); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
     .spec .k { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; color: #075eb8; }
     .spec .v { color: var(--ink-soft); font-size: 0.92rem; margin-top: 2px; }
 
     /* ---------- projects ---------- */
-    .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-    .project { position: relative; border-radius: 20px; overflow: hidden; border: 1px solid var(--line); min-height: 320px; display: flex; align-items: flex-end; color: #fff; }
-    .project img:not(.ai-badge) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
-    .project:hover img:not(.ai-badge) { transform: scale(1.05); }
+    .projects { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .project { position: relative; border-radius: 20px; overflow: hidden; border: 1px solid var(--line); aspect-ratio: 4 / 5; display: flex; align-items: flex-end; color: #fff; }
+    .project img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .5s; }
+    .project:hover img { transform: scale(1.05); }
     .project .veil { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(2,16,10,0.92) 8%, rgba(2,16,10,0.1) 60%); }
     .project .body { position: relative; padding: 28px; }
     .project h3 { font-size: 1.5rem; }
@@ -181,16 +185,7 @@
     .roles { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
     .role { font-family: var(--font-display); font-weight: 500; font-size: 0.9rem; padding: 9px 16px; border-radius: 10px; border: 1px solid var(--line-2); background: var(--card); color: var(--ink-soft); transition: .2s; }
     .role:hover { color: var(--green); border-color: var(--green); }
-    .recruit-media img:not(.ai-badge) { border-radius: 20px; border: 1px solid var(--line); width: 100%; }
-    .shot { position: relative; }
-    .ai-badge {
-      position: absolute; z-index: 3; right: 8px; bottom: 8px;
-      width: min(44%, 210px); height: auto; pointer-events: none;
-      filter: drop-shadow(0 4px 10px rgba(0,0,0,.28));
-    }
-    .project .ai-badge { top: 46%; right: 10px; bottom: auto; width: min(40%, 168px); }
-    .hero-art .shot { width: 100%; }
-    .hero-art .ai-badge { left: 6px; right: auto; top: 6px; bottom: auto; width: min(42%, 150px); }
+    .recruit-media img { border-radius: 20px; border: 1px solid var(--line); width: 100%; }
 
     /* ---------- signup ---------- */
     .signup { text-align: center; }
@@ -241,8 +236,7 @@
       .shell { padding: 0 max(18px, env(safe-area-inset-right)) 0 max(18px, env(safe-area-inset-left)); }
       .hero-grid, .split, .offer-grid, .recruit-grid { grid-template-columns: 1fr; gap: 28px; }
       .hero-art { display: flex; justify-content: center; }
-      .hero-art .shot { width: min(64vw, 200px); }
-      .hero-art img:not(.ai-badge) { width: 100%; height: auto; }
+      .hero-art img { width: min(64vw, 200px); height: auto; }
       .hero h1 { font-size: clamp(2.05rem, 9vw, 3.2rem); }
       .split.rev .split-media { order: 0; }
       .pillars, .projects { grid-template-columns: 1fr; }
@@ -253,11 +247,9 @@
       .signup form { flex-direction: column; align-items: stretch; }
       .signup input { width: 100%; min-width: 0; font-size: 16px; border-radius: 12px; }
       .signup .button { width: 100%; justify-content: center; min-height: 48px; }
-      .project { min-height: 0; aspect-ratio: 4 / 5; }
     }
     @media (max-width: 560px) {
       .specs { grid-template-columns: 1fr; }
-      .offer-photos { grid-template-columns: 1fr; }
       .hero-actions { flex-direction: column; }
       .hero-actions .button { width: 100%; justify-content: center; min-height: 48px; }
       .foot-links a { padding: 10px 0; }
@@ -304,10 +296,7 @@
       </div>
       <div class="hero-art reveal delay-2">
         <div class="hero-glow"></div>
-        <div class="shot">
-          <img src="images/opt/logo.jpg" alt="Solarpunk Estates — fox, sunflower and rabbit emblem">
-          <img class="ai-badge" src="images/opt/ai-badge.png" alt="Created with the help of AI">
-        </div>
+        <img src="images/opt/logo.jpg" alt="Solarpunk Estates — fox, sunflower and rabbit emblem">
       </div>
     </div>
   </header>
@@ -343,9 +332,8 @@
   <!-- ============ COLIVING ============ -->
   <section id="coliving">
     <div class="shell split">
-      <div class="split-media reveal shot">
+      <div class="split-media reveal">
         <img src="images/opt/coliving.jpg" alt="Regenerative coliving infographic">
-        <img class="ai-badge" src="images/opt/ai-badge.png" alt="Created with the help of AI">
       </div>
       <div class="reveal delay-1">
         <span class="eyebrow">Regenerative coliving</span>
@@ -365,9 +353,8 @@
   <!-- ============ SPACES ============ -->
   <section id="spaces">
     <div class="shell split rev">
-      <div class="split-media reveal shot">
+      <div class="split-media reveal">
         <img src="images/opt/slide-08.jpg" alt="I improve spaces — solar mobile workshop">
-        <img class="ai-badge" src="images/opt/ai-badge.png" alt="Created with the help of AI">
       </div>
       <div class="reveal delay-1">
         <span class="eyebrow">I improve spaces</span>
@@ -387,9 +374,8 @@
   <!-- ============ REGENHANDS / CLIMATE JOBS ============ -->
   <section id="regenhands">
     <div class="shell split">
-      <div class="split-media reveal shot">
+      <div class="split-media reveal">
         <img src="images/opt/handshake.jpg" alt="Planetary regeneration and climate jobs meets AI technological unemployment">
-        <img class="ai-badge" src="images/opt/ai-badge.png" alt="Created with the help of AI">
       </div>
       <div class="reveal delay-1">
         <span class="eyebrow">Climate jobs</span>
@@ -420,14 +406,8 @@
       <div class="offer-grid">
         <div class="reveal">
           <div class="offer-photos">
-            <div class="shot">
-              <img src="images/opt/slide-12.jpg" alt="Room interior with desk and bed">
-              <img class="ai-badge" src="images/opt/ai-badge.png" alt="Created with the help of AI">
-            </div>
-            <div class="shot">
-              <img src="images/opt/slide-13.jpg" alt="Garden cabin studio">
-              <img class="ai-badge" src="images/opt/ai-badge.png" alt="Created with the help of AI">
-            </div>
+            <img src="images/opt/slide-12.jpg" alt="Visualisation of the room: raised bed with storage, desk and shelves">
+            <img class="ai-badge" src="images/opt/ai-badge.png" alt="Created with the help of AI">
           </div>
         </div>
         <div class="reveal delay-1">
@@ -448,14 +428,13 @@
   <section id="projects">
     <div class="shell">
       <div class="section-head reveal">
-        <span class="eyebrow">Build to own · Build together</span>
+        <span class="eyebrow">Construction · 3 buildings planned</span>
         <h2>Our projects.</h2>
         <p>We invite our friends and community to come and build something unique. One rabbit hole, endless possibilities.</p>
       </div>
       <div class="projects">
         <article class="project reveal">
-          <img src="images/opt/slide-14.jpg" alt="Trash House Project">
-          <img class="ai-badge" src="images/opt/ai-badge.png" alt="Created with the help of AI">
+          <img src="images/opt/slide-14.jpg" alt="Trash House Project" style="object-position:57% top">
           <div class="veil"></div>
           <div class="body">
             <span class="tag">Reclaim · Reimagine · Return</span>
@@ -465,12 +444,20 @@
         </article>
         <article class="project reveal delay-1">
           <img src="images/opt/slide-15.jpg" alt="Rabbit Hole Project">
-          <img class="ai-badge" src="images/opt/ai-badge.png" alt="Created with the help of AI">
           <div class="veil"></div>
           <div class="body">
             <span class="tag">Collaborate · Create · Belong</span>
             <h3>Rabbit Hole Project</h3>
             <p>Come down the rabbit hole and build something unique with us. Build to own, build together.</p>
+          </div>
+        </article>
+        <article class="project reveal delay-2">
+          <img src="images/opt/slide-13.jpg" alt="Garden studio with bottle walls, reclaimed windows and stacked tyres">
+          <div class="veil"></div>
+          <div class="body">
+            <span class="tag">Bottles · Tyres · Timber</span>
+            <h3>Garden Studio</h3>
+            <p>Bottle walls, stacked tyres and reclaimed windows. A quiet place to work in the garden.</p>
           </div>
         </article>
       </div>
@@ -501,9 +488,8 @@
           <a class="button button-primary" href="#join">Count me in →</a>
         </div>
       </div>
-      <div class="recruit-media reveal delay-1 shot">
+      <div class="recruit-media reveal delay-1">
         <img src="images/opt/weneedyou.jpg" alt="We need you — Solarpunk Estates">
-        <img class="ai-badge" src="images/opt/ai-badge.png" alt="Created with the help of AI">
       </div>
     </div>
   </section>
