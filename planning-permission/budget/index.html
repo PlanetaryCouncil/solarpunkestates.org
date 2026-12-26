@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Budget for the Solarpunk Estates covered patio: live totals, DIY or contractor per stage, and the order to spend in.">
+<title>Patio roof budget — Solarpunk Estates</title>
+<link rel="canonical" href="https://solarpunkestates.org/planning-permission/budget/">
+<meta name="theme-color" content="#eef6ff">
+<link rel="icon" type="image/png" href="/images/opt/logo-mark.png?v=2">
+<link rel="stylesheet" href="/planning-permission/site.css">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--font); font-size:1rem; line-height:1.55; -webkit-font-smoothing:antialiased}
+.page{max-width:42rem; margin:0 auto; padding:2.5rem 1.15rem 3rem; display:flex; flex-direction:column; gap:2.5rem}
+a{color:var(--leaf); text-decoration-thickness:1px; text-underline-offset:.15em}
+:focus-visible{outline:2px solid var(--focus); outline-offset:2px}
+p{margin:0}
+h1,h2,h3{font-family:var(--font); margin:0; text-wrap:balance}
+h1{font-size:clamp(2.1rem,8.5vw,3.25rem); font-weight:800; line-height:1; letter-spacing:-.025em}
+h2{font-size:1.5rem; font-weight:700; line-height:1.15; letter-spacing:-.01em}
+strong{font-weight:600}
+.mono{font-family:var(--font)}
+.num{font-variant-numeric:tabular-nums}
+button{font:inherit; color:inherit}
+
+.masthead{display:flex; justify-content:space-between; align-items:center; gap:1rem; padding:.9rem 0; border-bottom:1px solid var(--line)}
+.wordmark{display:inline-flex; align-items:center; gap:.5rem; font-family:var(--font); font-weight:800; font-size:.9rem; letter-spacing:.06em; text-transform:uppercase; color:var(--ink); text-decoration:none}
+.wordmark svg{width:16px; height:16px; flex:none}
+.chip{font-family:var(--font); font-size:.6875rem; letter-spacing:.04em; color:var(--ink-2); border:1px solid var(--line); padding:.2rem .5rem; white-space:nowrap}
+.sun-fill{fill:var(--sun)} .sun-stroke{stroke:var(--sun)}
+
+.hero{display:flex; flex-direction:column; gap:1rem; padding-top:.5rem}
+.lead{font-size:1.0625rem; color:var(--ink-2); max-width:40ch}
+.total{background:var(--surface); border:1px solid var(--line-3); border-radius:18px; padding:1.3rem 1.4rem; display:flex; flex-direction:column; gap:.35rem}
+.total .label{font-size:.72rem; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-2)}
+.total .big{font-family:var(--font); font-weight:800; font-size:clamp(1.9rem,8vw,2.8rem); line-height:1; letter-spacing:-.02em; font-variant-numeric:tabular-nums}
+.total .sub{font-size:.9rem; color:var(--ink-2)}
+.split{display:grid; grid-template-columns:1fr 1fr; gap:.5rem; margin-top:.4rem}
+.split div{border-top:1px solid var(--line); padding-top:.4rem}
+.split span{display:block; font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-2)}
+.split b{font-family:var(--font); font-size:.95rem; font-weight:700}
+.actions{display:flex; flex-wrap:wrap; gap:.6rem}
+.btn{display:inline-flex; align-items:center; padding:.7rem 1rem; background:transparent; color:var(--ink); border:1.5px solid var(--ink); text-decoration:none; font-weight:600; font-size:.9rem; border-radius:12px}
+
+section{display:flex; flex-direction:column; gap:.9rem}
+.eyebrow{font-size:.72rem; font-weight:600; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-2)}
+.eyebrow.leaf{color:var(--leaf)} .eyebrow.steel{color:var(--steel)} .eyebrow.risk{color:var(--risk)} .eyebrow.sun{color:var(--sun)}
+section header{display:flex; flex-direction:column; gap:.3rem}
+.intro{color:var(--ink-2); max-width:60ch}
+
+/* setup */
+.setup{display:grid; grid-template-columns:1fr; gap:.6rem}
+.field{background:var(--surface); border:1px solid var(--line); border-radius:12px; padding:.7rem .8rem; display:flex; flex-direction:column; gap:.45rem}
+.field .name{font-weight:600; font-size:.9375rem; display:flex; justify-content:space-between; gap:.5rem; align-items:baseline}
+.field .name small{font-weight:400; color:var(--ink-2); font-size:.8rem}
+.seg{display:inline-flex; border:1px solid var(--line); border-radius:12px; overflow:hidden; width:fit-content}
+.seg button{background:var(--surface); border:0; padding:.45rem .8rem; font-size:.85rem; font-weight:600; color:var(--ink-2); cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed="true"]{background:#0a73e5; color:#fff}
+.field input[type=range]{width:100%; accent-color:var(--leaf); margin:0}
+.field .hint{font-size:.78rem; color:var(--ink-2)}
+.toggle{display:flex; align-items:center; gap:.6rem; cursor:pointer; user-select:none; font-size:.9375rem}
+.toggle input{appearance:none; width:2rem; height:1.15rem; border-radius:1rem; background:var(--line); position:relative; flex:none; margin:0; cursor:pointer}
+.toggle input::after{content:""; position:absolute; top:.15rem; left:.15rem; width:.85rem; height:.85rem; border-radius:50%; background:var(--surface); transition:transform .15s}
+.toggle input:checked{background:var(--leaf)} .toggle input:checked::after{transform:translateX(.85rem)}
+.toggle small{color:var(--ink-2); font-size:.8rem}
+
+/* breakdown */
+table.b{width:100%; border-collapse:collapse; font-size:.9375rem; font-variant-numeric:tabular-nums}
+table.b th{text-align:left; font-size:.72rem; letter-spacing:.06em; text-transform:uppercase; color:var(--ink-2); font-weight:600; padding:.4rem .5rem .4rem 0; border-bottom:1px solid var(--line)}
+table.b td{padding:.5rem .5rem .5rem 0; border-bottom:1px solid var(--line-2); vertical-align:top}
+table.b td:last-child,table.b th:last-child{text-align:right; padding-right:0; font-family:var(--font); font-size:.85rem; white-space:nowrap}
+table.b tr.g td{background:var(--surface-2); font-weight:600; padding:.55rem .5rem .55rem .5rem; border-bottom:0}
+table.b tr.g td:first-child{border-left:3px solid var(--steel)}
+table.b tr.g.paper td:first-child{border-left-color:var(--leaf)} table.b tr.g.solar td:first-child{border-left-color:var(--sun)} table.b tr.g.rain td:first-child{border-left-color:var(--rain)} table.b tr.g.cont td:first-child{border-left-color:var(--risk)}
+table.b tr.off td{color:var(--ink-2); text-decoration:line-through; opacity:.7}
+table.b tr.tot td{border-top:1.5px solid var(--ink); border-bottom:0; font-weight:700; padding-top:.7rem}
+table.b .n{display:block; font-size:.78rem; color:var(--ink-2); font-weight:400; text-decoration:none}
+.est{display:inline-block; font-family:var(--font); font-size:.66rem; letter-spacing:.04em; padding:.05em .35em; border:1px dashed var(--ink-2); border-radius:6px; color:var(--ink-2); margin-left:.3rem; vertical-align:middle}
+.legend{font-size:.8rem; color:var(--ink-2)}
+
+/* cash flow */
+ol.flow{list-style:none; margin:0; padding:0; counter-reset:s; display:flex; flex-direction:column; gap:.7rem}
+ol.flow li{display:grid; grid-template-columns:2rem 1fr auto; gap:.6rem; align-items:start}
+ol.flow li::before{counter-increment:s; content:counter(s); font-family:var(--font); font-size:.8rem; font-weight:700; width:2rem; height:2rem; border:1.5px solid var(--leaf); color:var(--leaf); border-radius:50%; display:grid; place-items:center}
+ol.flow li strong{display:block}
+ol.flow li span{display:block; color:var(--ink-2); font-size:.9rem}
+ol.flow li .amt{font-family:var(--font); font-size:.82rem; white-space:nowrap; text-align:right; padding-top:.35rem}
+
+ul.rules{margin:0; padding-left:1.15rem; display:flex; flex-direction:column; gap:.55rem}
+ul.rules li strong{color:var(--ink)}
+.risk-box{border-left:3px solid var(--risk); background:var(--risk-soft); padding:.85rem 1rem; font-size:.9375rem}
+.foot{font-size:.8125rem; color:var(--ink-2); line-height:1.5}
+
+.titleblock{display:grid; grid-template-columns:1fr 1fr; border:1.5px solid var(--ink); font-family:var(--font); font-size:.78rem; line-height:1.35; background:var(--surface)}
+.titleblock div{padding:.55rem .65rem; border-bottom:1px solid var(--line); border-right:1px solid var(--line); min-width:0}
+.titleblock div:nth-child(2n){border-right:0}
+.titleblock div:nth-last-child(-n+2){border-bottom:0}
+.titleblock span{display:block; font-size:.62rem; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-2); margin-bottom:.15rem}
+.titleblock .wide{grid-column:1 / -1; border-right:0}
+@media (min-width:600px){
+  .setup{grid-template-columns:1fr 1fr}
+  .titleblock{grid-template-columns:repeat(4,1fr)}
+  .titleblock div:nth-child(2n){border-right:1px solid var(--line)}
+  .titleblock div:nth-child(4n){border-right:0}
+  .titleblock div:nth-last-child(-n+2){border-bottom:1px solid var(--line)}
+  .titleblock div:nth-last-child(-n+4){border-bottom:0}
+  .titleblock .wide{grid-column:span 2}
+}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Main"><div class="nav-inner">
+  <a class="brand" href="/"><img src="/images/opt/logo-mark.png?v=2" alt=""><span>Solarpunk <b>Estates</b></span></a>
+  <div class="sub"><a href="/planning-permission/">The plan</a><a href="/planning-permission/3d/">3D model</a><a href="/planning-permission/budget/" aria-current="page">Budget</a></div>
+</div></nav>
+<main class="page">
+
+
+<section class="hero" aria-labelledby="h1">
+  <h1 id="h1">What the roof costs, and what we pay first.</h1>
+  <p class="lead">Every line below is a range, because nothing has been quoted yet. Change who does what and the totals follow.</p>
+  <div class="total" aria-live="polite">
+    <span class="label">Budget for this setup</span>
+    <span class="big num" id="bigTotal">£0 – £0</span>
+    <span class="sub" id="bigSub"></span>
+    <div class="split">
+      <div><span>Roof and frame, fees included</span><b id="tBuild">£0 – £0</b></div>
+      <div><span>Solar, on top</span><b id="tSolar">£0 – £0</b></div>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-setup">
+  <header>
+    <h2 id="h-setup">Who does what</h2>
+    <p class="intro">“You” means your own labour with hired kit and friends. “Trade” means a contractor's price for that stage. The electrician is never optional.</p>
+  </header>
+  <div class="setup">
+    <div class="field"><div class="name">Groundworks <small>trial hole, four pads</small></div><div class="seg" data-who="ground"><button aria-pressed="true">You</button><button aria-pressed="false">Trade</button></div></div>
+    <div class="field"><div class="name">Steel erection <small>frame up and bolted</small></div><div class="seg" data-who="steel"><button aria-pressed="true">You</button><button aria-pressed="false">Trade</button></div></div>
+    <div class="field"><div class="name">Roof <small>sheets or membrane</small></div><div class="seg" data-who="roof"><button aria-pressed="true">You</button><button aria-pressed="false">Trade</button></div><div class="seg" data-roof><button aria-pressed="true">Steel sheet</button><button aria-pressed="false">EPDM on deck</button></div></div>
+    <div class="field"><div class="name">Rainwater <small>gutter, tanks, overflow to drain</small></div><div class="seg" data-who="rain"><button aria-pressed="true">You</button><button aria-pressed="false">Trade</button></div></div>
+    <div class="field"><div class="name">Reclaimed panels <small id="panelsLbl">9 panels, about 2.25 kWp</small></div><input type="range" id="panels" min="0" max="12" step="1" value="9" aria-label="Number of panels"><div class="hint">Nine fit a 4.6 m by 5.95 m roof with the 400 mm edge margin. Zero means no solar for now.</div></div>
+    <div class="field"><div class="name">Contingency <small id="contLbl">15%</small></div><input type="range" id="cont" min="0" max="25" step="5" value="15" aria-label="Contingency percent"><div class="hint">On the build lines only, not on fees. Fifteen is normal for a first steel job with unknown ground.</div></div>
+    <div class="field">
+      <div class="name">Paperwork you may or may not need</div>
+      <label class="toggle"><input type="checkbox" id="o-preapp" checked><span>Written pre-application advice <small>free to £530, council-dependent</small></span></label>
+      <label class="toggle"><input type="checkbox" id="o-ldc"><span>Lawful development certificate <small>£287.50, optional</small></span></label>
+      <label class="toggle"><input type="checkbox" id="o-pw"><span>Party Wall surveyor <small>only if a neighbour dissents</small></span></label>
+      <label class="toggle"><input type="checkbox" id="o-bc"><span>Building control charge <small>only if over 30 m² or enclosed</small></span></label>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="h-break">
+  <header>
+    <h2 id="h-break">Line by line</h2>
+    <p class="legend">Plain lines come from trade price lists and published fee schedules read in September 2026. Council fees are the ones that apply from 8 December 2026. Lines marked <span class="est">est.</span> are our own estimates for labour and small parts, and need a quote. All figures include VAT unless the line says otherwise.</p>
+  </header>
+  <table class="b" id="table">
+    <thead><tr><th scope="col">Item</th><th scope="col">Low – high</th></tr></thead>
+    <tbody></tbody>
+  </table>
+</section>
+
+<section aria-labelledby="h-flow">
+  <header>
+    <h2 id="h-flow">When the money goes out</h2>
+    <p class="intro">Nothing is paid before the thing that de-risks it. The calculations come before the steel, the trial hole before the concrete, the roof before the panels.</p>
+  </header>
+  <ol class="flow" id="flow"></ol>
+</section>
+
+<section aria-labelledby="h-rules">
+  <header>
+    <h2 id="h-rules">Eight rules for this job</h2>
+  </header>
+  <ul class="rules">
+    <li><strong>Fix what is fixed.</strong> The council fee for prior approval is £310. Put that aside first.</li>
+    <li><strong>Get the calculations before any quote.</strong> Steel is priced by section and weight. Without the engineer's sizes, every fabricator quote is a guess and so is your budget.</li>
+    <li><strong>Dig the trial hole before you order concrete.</strong> The ground decides how deep the pads go, and that is the biggest swing in the groundworks. Check for shared sewers at the same time, because building close to one can need the water company’s agreement.</li>
+    <li><strong>Three quotes for steel, quoted the same way.</strong> Ask each fabricator for bare steel, fabrication and galvanising as separate lines, ex VAT, delivered. Then add 20%.</li>
+    <li><strong>Erection is where DIY saves most.</strong> A genie lift hire and three people for a day replaces the largest labour line. Book the lift only when the pads have cured.</li>
+    <li><strong>Solar is last and can wait.</strong> The roof collects rain and gives shade without it. Buy panels when you see a good batch, not on a deadline. Second-hand panels from a private seller carry no VAT; a new inverter does.</li>
+    <li><strong>Do not pay for what you are exempt from.</strong> An open-sided covered way under 30 m² may be exempt from building control. Get that confirmed in writing first.</li>
+    <li><strong>Hold the contingency in cash, not in the plan.</strong> Fifteen percent of the build lines sits untouched until the frame is up. If it is still there at the roof stage, it buys the EPDM upgrade or a third tank.</li>
+  </ul>
+  <div class="risk-box"><strong>The one line that can double.</strong> A Party Wall dispute with two surveyors costs £2,400 to £3,600 per neighbour and is paid by you. Talk to the neighbours before the council does, and the line stays at zero.</div>
+</section>
+
+<section aria-labelledby="h-notes">
+  <header>
+    <h2 id="h-notes">What is and is not in here</h2>
+  </header>
+  <ul class="rules">
+    <li>In: everything to a finished roof with gutter, tanks, the overflow to the drain and solar, plus the paperwork.</li>
+    <li>Out: furniture, planting, lighting, any side enclosure or glazing, and any difficult ground the trial hole finds.</li>
+    <li>Steel weight of about 630 kg assumes two 152 × 152 UC beams, three 100 mm SHS purlins and four 100 mm SHS posts for a 6.0 m by 4.5 m roof. The engineer may change the sections.</li>
+    <li>Price sources: F H Brundle, West Country Blacksmiths, Cladco, Rubber Roofing Direct, Direct Water Tanks, Powerland, Smart Solar Homes, Structural Engineer Calcs, Hounslow building control, Propelr and Mid Sussex pre-app fees.</li>
+  </ul>
+</section>
+
+
+</main>
+<footer class="sitefoot"><div class="foot-inner"><a href="/">Solarpunk Estates</a> · From soil to sunlight 🌻</div></footer>
+
+<script>
+(function(){
+'use strict';
+const $=id=>document.getElementById(id);
+const st={ground:'you', steel:'you', roof:'you', rain:'you', roofType:'sheet', panels:9, cont:15, preapp:true, ldc:false, pw:false, bc:false};
+try{ const s=JSON.parse(localStorage.getItem('spe-budget-2')||'null'); if(s && typeof s==='object') Object.assign(st, s); }catch(e){}
+
+// [low, high] in £ inc VAT. who: 'you' or 'trade' variants. est: my estimate, not a sourced price.
+const GROUPS=[
+  {k:'paper', name:'Paperwork and professionals', items:[
+    {name:'Written pre-application advice', opt:'preapp', you:[0,530], note:'£46 to £530 across 2026 council schedules; some run a free duty planner.'},
+    {name:'Prior approval fee', you:[310,409], note:'£310 council fee. The high figure adds a Planning Portal service charge of £99.'},
+    {name:'Lawful development certificate', opt:'ldc', you:[287.5,287.5], note:'Optional. Prior approval does not require it. Half the householder fee.'},
+    {name:'Structural engineer, calculations and drawings', you:[550,1400], note:'Small steel frame with pads and panel loads.'},
+    {name:'Party Wall surveyor', opt:'pw', you:[1200,1800], note:'One agreed surveyor, £1,000 to £1,500 + VAT. Two surveyors: £2,400 to £3,600.'},
+    {name:'Building control charge', opt:'bc', you:[900,1240], note:'Local authority charge for an extension under 40 m². Zero if the covered way is exempt.'},
+  ]},
+  {k:'ground', name:'Groundworks', who:'ground', items:[
+    {key:'trial', name:'Trial hole and levels', you:[0,40], trade:[100,250], est:true, note:'A spade and a Saturday, or a groundworker\'s half day.'},
+    {key:'pads', name:'Four concrete pads, about 1.4 m³', you:[250,450], trade:[800,1500], est:true, note:'Bagged or mini-mix concrete, 600 × 600 mm pads 0.75 to 1.0 m deep until the engineer says otherwise.'},
+  ]},
+  {k:'steel', name:'Steel frame', who:'steel', items:[
+    {name:'Bare steel, about 630 kg', you:[1320,1440], note:'Two 152 × 152 UC beams, three 100 mm SHS purlins, four 100 mm SHS posts. List price plus VAT.'},
+    {name:'Fabrication: cutting, base plates, bolt holes, vent holes', you:[600,1500], est:true, note:'Small-lot fabricator. Ask for it as a separate line.'},
+    {name:'Hot-dip galvanising', you:[600,1560], note:'Charged by weight; £895 + VAT per tonne to about £2,000 per tonne seen. Plus VAT.'},
+    {name:'Delivery', you:[100,250], est:true},
+    {key:'erect', name:'Erection', you:[100,200], trade:[800,2000], est:true, note:'You: a genie lift hire and three friends. Trade: a two-person crew and lift for a day or two.'},
+  ]},
+  {k:'roof', name:'Roof', who:'roof', items:[
+    {name:'Box-profile steel sheets, fixings, foam fillers, trims, flashing', roof:'sheet', you:[500,700], trade:[1100,1900], est:true, note:'Sheets alone about £300 for 27 m²; the rest is fixings and trims.'},
+    {name:'EPDM membrane on 18 mm OSB deck', roof:'epdm', you:[700,800], trade:[1600,2200], note:'Membrane £9.49 + VAT per m², boards about £23 each; installed £60 to £80 per m².'},
+  ]},
+  {k:'rain', name:'Rainwater', who:'rain', items:[
+    {name:'100 mm half-round gutter, 63 mm downpipe, diverter and tap', you:[120,250], trade:[300,500], est:true},
+    {name:'Two reconditioned 1,000 litre IBC tanks', you:[192,264], note:'£80 to £110 + VAT each.'},
+    {name:'Overflow to the existing rear gully: 63 mm pipe, trapped gully, leaf filter, screen', you:[80,250], trade:[300,700], est:true, note:'Too much water for a soakaway in a small garden, so the overflow goes to our existing drain. To be agreed first.'},
+  ]},
+  {k:'solar', name:'Solar', items:[
+    {name:'Reclaimed panels', per:[50,95], note:'Private-sale panels carry no VAT. Expect about 250 Wp each.'},
+    {name:'3 kW string inverter', you:[500,1000], zeroIfNoPanels:true},
+    {name:'Mounting hardware', per:[20,35], note:'Short rails and clamps screwed to the sheet roof.'},
+    {name:'Cable, isolators, generation meter, consumer unit way', you:[150,350], est:true, zeroIfNoPanels:true},
+    {name:'Registered electrician: connect, test, certify, notify the network', you:[300,700], est:true, zeroIfNoPanels:true},
+  ]},
+];
+
+const fmt=n=>'£'+Math.round(n).toLocaleString('en-GB');
+const range=(a,b)=>fmt(a)+' – '+fmt(b);
+
+function lineCost(g,it){
+  if(it.opt && !st[it.opt]) return null;
+  if(it.roof && it.roof!==st.roofType) return null;
+  if(it.per) return st.panels? [it.per[0]*st.panels, it.per[1]*st.panels] : [0,0];
+  if(it.zeroIfNoPanels && !st.panels) return [0,0];
+  const who=g.who? st[g.who] : 'you';
+  return (who==='trade' && it.trade)? it.trade : it.you;
+}
+
+function compute(){
+  const rows=[]; const sub={}; const cost={}; let buildLo=0,buildHi=0, feeLo=0,feeHi=0, solLo=0,solHi=0;
+  for(const g of GROUPS){
+    let lo=0,hi=0; const lines=[];
+    for(const it of g.items){ const c=lineCost(g,it); lines.push({it,c}); if(it.key) cost[it.key]=c||[0,0]; if(c){ lo+=c[0]; hi+=c[1]; } }
+    sub[g.k]=[lo,hi]; rows.push({g,lines,lo,hi});
+    if(g.k==='paper'){feeLo+=lo;feeHi+=hi;} else if(g.k==='solar'){solLo+=lo;solHi+=hi;} else {buildLo+=lo;buildHi+=hi;}
+  }
+  const contLo=(buildLo+solLo)*st.cont/100, contHi=(buildHi+solHi)*st.cont/100;
+  const totLo=feeLo+buildLo+solLo+contLo, totHi=feeHi+buildHi+solHi+contHi;
+  return {rows,sub,cost,feeLo,feeHi,buildLo,buildHi,solLo,solHi,contLo,contHi,totLo,totHi};
+}
+
+function render(){
+  const r=compute();
+  $('bigTotal').textContent=range(r.totLo,r.totHi);
+  const who=['ground','steel','roof','rain'].filter(k=>st[k]==='trade').length;
+  $('bigSub').textContent=(who===0?'Everything but the electrics done by you':who===4?'Every stage by a contractor':who+' of 4 stages by a contractor')+', '+(st.roofType==='sheet'?'steel-sheet roof':'EPDM roof')+', '+(st.panels?st.panels+' reclaimed panels':'no solar yet')+', '+st.cont+'% contingency.';
+  $('tBuild').textContent=range(r.feeLo+r.buildLo+r.buildLo*st.cont/100, r.feeHi+r.buildHi+r.buildHi*st.cont/100);
+  $('tSolar').textContent=range(r.solLo+r.solLo*st.cont/100, r.solHi+r.solHi*st.cont/100);
+  // table
+  const tb=$('table').querySelector('tbody'); tb.innerHTML='';
+  for(const row of r.rows){
+    const tr=document.createElement('tr'); tr.className='g '+row.g.k; tr.innerHTML=`<td>${row.g.name}${row.g.who?` <span class="n" style="display:inline">· ${st[row.g.who]==='trade'?'trade':'you'}</span>`:''}</td><td>${range(row.lo,row.hi)}</td>`; tb.appendChild(tr);
+    for(const {it,c} of row.lines){
+      const off=!c; const li=document.createElement('tr'); if(off) li.className='off';
+      li.innerHTML=`<td>${it.name}${it.est?'<span class="est">est.</span>':''}${it.note?`<span class="n">${it.note}</span>`:''}</td><td>${off?'not needed':(it.per?`${st.panels} × ${range(it.per[0],it.per[1])}`:range(c[0],c[1]))}</td>`;
+      tb.appendChild(li);
+    }
+  }
+  const ct=document.createElement('tr'); ct.className='g cont'; ct.innerHTML=`<td>Contingency, ${st.cont}% of the build and solar lines</td><td>${range(r.contLo,r.contHi)}</td>`; tb.appendChild(ct);
+  const tt=document.createElement('tr'); tt.className='tot'; tt.innerHTML=`<td>Total</td><td>${range(r.totLo,r.totHi)}</td>`; tb.appendChild(tt);
+  // cash flow
+  const s=r.sub, c=r.cost; const cert=st.ldc?287.5:0; s.paper_apply=[310+cert, (st.preapp?530:0)+409+cert];
+  const steps=[
+    ['Applications', 'Pre-app questions, then prior approval. Nothing else is spent until that is in.', s.paper_apply],
+    ['Engineer', 'Calculations and drawings. Every quote after this is real.', [550,1400]],
+    ['Trial hole', 'Half a day. Decides the pad depth and therefore the concrete bill.', c.trial],
+    ['Steel order', 'Bare steel, fabrication, galvanising and delivery. Usually 50% up front, the rest on delivery.', [s.steel[0]-c.erect[0], s.steel[1]-c.erect[1]]],
+    ['Pads', 'Concrete goes in while the steel is at the galvanisers. Cure for a week.', c.pads],
+    ['Erection', 'Frame up in a day. Party Wall notices must have run their month before the first dig.', c.erect],
+    ['Roof and rain', 'Sheets or membrane, gutter, tanks, overflow to the gully. The roof is now doing its job.', [s.roof[0]+s.rain[0], s.roof[1]+s.rain[1]]],
+    ['Solar', 'Whenever the right panels turn up. Electrician last, then the network notification.', [s.solar[0], s.solar[1]]],
+    ['Contingency held back', 'Cash, untouched, until the frame is up.', [r.contLo, r.contHi]],
+  ];
+  const ol=$('flow'); ol.innerHTML='';
+  for(const [t,d,c] of steps){ const li=document.createElement('li'); li.innerHTML=`<div><strong>${t}</strong><span>${d}</span></div><div class="amt">${range(Math.max(0,c[0]),Math.max(0,c[1]))}</div>`; ol.appendChild(li); }
+  $('panelsLbl').textContent=st.panels? `${st.panels} panels, about ${(st.panels*0.25).toFixed(2)} kWp` : 'no solar for now';
+  $('contLbl').textContent=st.cont+'%';
+  try{ localStorage.setItem('spe-budget-2', JSON.stringify(st)); }catch(e){}
+}
+
+// wiring
+document.querySelectorAll('.seg[data-who]').forEach(seg=>{ const key=seg.dataset.who; const bs=seg.querySelectorAll('button'); const sync=()=>{ bs[0].setAttribute('aria-pressed', st[key]==='you'); bs[1].setAttribute('aria-pressed', st[key]==='trade'); }; bs[0].addEventListener('click',()=>{st[key]='you'; sync(); render();}); bs[1].addEventListener('click',()=>{st[key]='trade'; sync(); render();}); sync(); });
+(function(){ const seg=document.querySelector('.seg[data-roof]'); const bs=seg.querySelectorAll('button'); const sync=()=>{ bs[0].setAttribute('aria-pressed', st.roofType==='sheet'); bs[1].setAttribute('aria-pressed', st.roofType==='epdm'); }; bs[0].addEventListener('click',()=>{st.roofType='sheet'; sync(); render();}); bs[1].addEventListener('click',()=>{st.roofType='epdm'; sync(); render();}); sync(); })();
+$('panels').value=st.panels; $('panels').addEventListener('input',e=>{st.panels=+e.target.value; render();});
+$('cont').value=st.cont; $('cont').addEventListener('input',e=>{st.cont=+e.target.value; render();});
+for(const k of ['preapp','ldc','pw','bc']){ const el=$('o-'+k); el.checked=!!st[k]; el.addEventListener('change',()=>{st[k]=el.checked; render();}); }
+render();
+})();
+</script>
+</body>
+</html>

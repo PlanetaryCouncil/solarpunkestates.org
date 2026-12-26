@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Interactive 3D model of the Solarpunk Estates covered patio: adjust the size, attach solar panels and rainwater capture, and check the prior approval limits live.">
+<title>Patio roof in 3D — Solarpunk Estates</title>
+<link rel="canonical" href="https://solarpunkestates.org/planning-permission/3d/">
+<meta name="theme-color" content="#eef6ff">
+<link rel="icon" type="image/png" href="/images/opt/logo-mark.png?v=2">
+<link rel="stylesheet" href="/planning-permission/site.css">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--font); font-size:15px; line-height:1.45; overflow:hidden; -webkit-font-smoothing:antialiased}
+#app{position:fixed; inset:0}
+#c{display:block; width:100%; height:100%; touch-action:none}
+:focus-visible{outline:2px solid var(--focus); outline-offset:2px}
+button{font:inherit; color:inherit}
+
+/* HUD */
+.hud{position:absolute; top:0; left:0; right:0; display:flex; justify-content:space-between; align-items:flex-start; gap:.5rem; padding:calc(.6rem + env(safe-area-inset-top)) .75rem 0; pointer-events:none}
+.hud > *{pointer-events:auto}
+.brand{display:flex; flex-direction:column; gap:.1rem; background:var(--panel); border:1px solid var(--line); padding:.45rem .65rem; border-radius:12px; backdrop-filter:blur(8px)}
+.brand .name{font-family:var(--font); font-weight:800; font-size:.72rem; letter-spacing:.06em; text-transform:uppercase}
+.brand .title{margin:0; font-family:var(--font); font-weight:700; font-size:1.05rem; line-height:1.1; letter-spacing:-.01em}
+.brand a{font-size:.75rem; color:var(--leaf); text-underline-offset:.15em}
+.badge{display:inline-flex; align-items:center; gap:.45rem; font-family:var(--font); font-size:.72rem; font-weight:700; letter-spacing:.02em; padding:.45rem .65rem; border-radius:12px; background:var(--panel); border:1px solid var(--line); backdrop-filter:blur(8px); white-space:nowrap}
+.badge::before{content:""; width:.6rem; height:.6rem; border-radius:50%; background:var(--leaf)}
+.badge.bad{color:var(--risk)} .badge.bad::before{background:var(--risk)}
+
+/* panel (bottom sheet on phones, side panel on wide screens) */
+.panel{position:absolute; left:0; right:0; bottom:0; max-height:52vh; background:var(--panel); border-top:1px solid var(--line); backdrop-filter:blur(10px); display:flex; flex-direction:column; transition:transform .25s ease}
+.panel.collapsed{transform:translateY(calc(100% - 2.9rem))}
+.tabs{display:flex; align-items:stretch; border-bottom:1px solid var(--line); flex:none}
+.tabs button{flex:1; background:none; border:0; padding:.75rem .4rem; font-weight:600; font-size:.85rem; color:var(--ink-2); border-bottom:2px solid transparent; cursor:pointer}
+.tabs button[aria-selected="true"]{color:var(--ink); border-bottom-color:var(--leaf)}
+.tabs .collapse{flex:0 0 2.6rem; font-family:var(--font); font-size:1rem}
+.tabpane{overflow:auto; padding:.75rem .9rem calc(.9rem + env(safe-area-inset-bottom)); display:none; -webkit-overflow-scrolling:touch}
+.tabpane.active{display:block}
+.group{display:flex; flex-direction:column; gap:.55rem; margin-bottom:.9rem}
+.group h3{margin:0; font-size:.7rem; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-2); font-weight:600}
+.row{display:grid; grid-template-columns:1fr auto; gap:.15rem .6rem; align-items:center}
+.row label{font-weight:500; font-size:.9rem}
+.row .val{font-family:var(--font); font-size:.8rem; color:var(--ink-2); text-align:right; font-variant-numeric:tabular-nums}
+.row .val.bad{color:var(--risk); font-weight:700}
+.row input[type=range]{grid-column:1 / -1; width:100%; accent-color:var(--leaf); margin:0; height:1.6rem}
+.row select{grid-column:1 / -1; width:100%; padding:.45rem .5rem; border:1px solid var(--line); border-radius:12px; background:var(--surface); color:var(--ink); font:inherit}
+.hint{grid-column:1 / -1; font-size:.75rem; color:var(--ink-2); margin-top:-.1rem}
+.toggles{display:grid; grid-template-columns:1fr 1fr; gap:.45rem}
+.toggle{display:flex; align-items:center; gap:.55rem; padding:.55rem .6rem; border:1px solid var(--line); border-radius:12px; background:var(--surface); cursor:pointer; font-size:.875rem; font-weight:500; user-select:none}
+.toggle input{appearance:none; width:1.9rem; height:1.1rem; border-radius:1rem; background:var(--line); position:relative; flex:none; margin:0; cursor:pointer}
+.toggle input::after{content:""; position:absolute; top:.15rem; left:.15rem; width:.8rem; height:.8rem; border-radius:50%; background:var(--surface); transition:transform .15s}
+.toggle input:checked{background:var(--leaf)}
+.toggle input:checked::after{transform:translateX(.8rem)}
+.toggle .k{width:.5rem; height:.5rem; border-radius:50%; flex:none}
+.views{display:grid; grid-template-columns:1fr 1fr; gap:.45rem}
+.views button{padding:.6rem .5rem; border:1px solid var(--line); border-radius:12px; background:var(--surface); font-weight:600; font-size:.85rem; cursor:pointer}
+.views button:hover{border-color:var(--ink)}
+.check{list-style:none; margin:0; padding:0; display:flex; flex-direction:column}
+.check li{display:grid; grid-template-columns:1.2rem 1fr auto; gap:.5rem; padding:.5rem 0; border-bottom:1px solid var(--line-2); font-size:.875rem; align-items:start}
+.check li .dot{width:.65rem; height:.65rem; border-radius:50%; background:var(--leaf); margin-top:.3rem}
+.check li.bad .dot{background:var(--risk)} .check li.info .dot{background:var(--steel)}
+.check li .lim{display:block; font-size:.75rem; color:var(--ink-2)}
+.check li .v{font-family:var(--font); font-size:.8rem; text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap}
+.check li.bad .v{color:var(--risk); font-weight:700}
+.stats{display:grid; grid-template-columns:1fr 1fr; gap:.45rem; margin-top:.6rem}
+.stat{border:1px solid var(--line); border-radius:12px; padding:.5rem .6rem; background:var(--surface)}
+.stat span{display:block; font-size:.68rem; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-2)}
+.stat b{font-family:var(--font); font-size:.95rem; font-weight:700}
+.stat small{display:block; font-size:.72rem; color:var(--ink-2)}
+.note{font-size:.75rem; color:var(--ink-2); margin:.6rem 0 0}
+@media (min-width:900px){
+  .panel{left:auto; top:0; bottom:0; width:23rem; max-height:none; border-top:0; border-left:1px solid var(--line)}
+  .panel.collapsed{transform:translateX(calc(100% - 2.9rem))}
+  .hud{right:23.75rem}
+  .tabs .collapse{order:-1}
+}
+</style>
+</head>
+<body>
+<div id="app">
+  <canvas id="c" aria-label="3D model of the covered patio. Drag to orbit, pinch or scroll to zoom." role="img"></canvas>
+
+  <div class="hud">
+    <div class="brand">
+      <span class="name">Solarpunk Estates</span>
+      <h1 class="title">Patio builder</h1>
+      <a href="/planning-permission/">Back to the plan</a>
+    </div>
+    <div class="badge" id="badge">Checking…</div>
+  </div>
+
+  <aside class="panel" id="panel" aria-label="Controls">
+    <div class="tabs" role="tablist">
+      <button class="collapse" id="collapseBtn" aria-label="Collapse or expand the controls" title="Collapse">▾</button>
+      <button role="tab" aria-selected="true" data-tab="shape">Shape</button>
+      <button role="tab" aria-selected="false" data-tab="attach">Attach</button>
+      <button role="tab" aria-selected="false" data-tab="view">View</button>
+      <button role="tab" aria-selected="false" data-tab="check">Check</button>
+    </div>
+
+    <div class="tabpane active" data-pane="shape">
+      <div class="group">
+        <h3>The roof</h3>
+        <div class="row"><label for="W">Width</label><span class="val" id="Wv"></span><input type="range" id="W" min="3" max="6.5" step="0.05"><span class="hint">Never wider than the house. Up to about 5.0 m keeps the roof under 30 m².</span></div>
+        <div class="row"><label for="D">Depth from the original rear wall</label><span class="val" id="Dv"></span><input type="range" id="D" min="3" max="7.5" step="0.05"><span class="hint">To the outermost point, gutter included. Designed at 5.95 m.</span></div>
+        <div class="row"><label for="Hh">Roof height at the house</label><span class="val" id="Hhv"></span><input type="range" id="Hh" min="2.6" max="4.4" step="0.05"><span class="hint">On a terrace the side edge is within 2 m of a boundary, so keep this under 3.00 m too. Panels add about 0.10 m to the highest point.</span></div>
+        <div class="row"><label for="He">Eaves height at the garden end</label><span class="val" id="Hev"></span><input type="range" id="He" min="2.2" max="3.4" step="0.05"></div>
+      </div>
+      <div class="group">
+        <h3>The plot</h3>
+        <div class="row"><label for="plot">Plot width, fence to fence</label><span class="val" id="plotv"></span><input type="range" id="plot" min="4" max="9" step="0.1"></div>
+        <div class="row"><label for="kind">House</label><span class="val"></span><select id="kind"><option value="attached">Terraced or semi-detached: 6 m allowed</option><option value="detached">Detached: 8 m allowed</option></select></div>
+      </div>
+    </div>
+
+    <div class="tabpane" data-pane="attach">
+      <div class="group">
+        <h3>Attach to the roof</h3>
+        <div class="toggles">
+          <label class="toggle"><input type="checkbox" id="t-solar" checked><span class="k" style="background:var(--sun)"></span>Solar panels</label>
+          <label class="toggle"><input type="checkbox" id="t-water" checked><span class="k" style="background:var(--rain)"></span>Rain and drain</label>
+          <label class="toggle"><input type="checkbox" id="t-rain"><span class="k" style="background:var(--rain)"></span>Make it rain</label>
+          <label class="toggle"><input type="checkbox" id="t-planting"><span class="k" style="background:var(--leaf)"></span>Climbers</label>
+        </div>
+      </div>
+      <div class="group">
+        <h3>Around it</h3>
+        <div class="toggles">
+          <label class="toggle"><input type="checkbox" id="t-limits" checked><span class="k" style="background:var(--risk)"></span>Limit lines</label>
+          <label class="toggle"><input type="checkbox" id="t-dims" checked><span class="k" style="background:var(--ink)"></span>Dimensions</label>
+          <label class="toggle"><input type="checkbox" id="t-neighbours" checked><span class="k" style="background:var(--steel)"></span>Neighbours</label>
+          <label class="toggle"><input type="checkbox" id="t-person" checked><span class="k" style="background:var(--steel)"></span>Person for scale</label>
+          <label class="toggle"><input type="checkbox" id="t-furniture"><span class="k" style="background:var(--steel)"></span>Table and chairs</label>
+        </div>
+      </div>
+      <p class="note">Everything here is a model for discussion, not a construction drawing. Sizes of steel and pads come from the engineer.</p>
+    </div>
+
+    <div class="tabpane" data-pane="view">
+      <div class="group">
+        <h3>Camera</h3>
+        <div class="views">
+          <button data-view="overview">Overview</button>
+          <button data-view="nextdoor">From next door</button>
+          <button data-view="section">Section</button>
+          <button data-view="plan">Plan</button>
+          <button data-view="patio">Under the roof</button>
+          <button data-view="street">From the garden end</button>
+        </div>
+      </div>
+      <div class="group">
+        <h3>Sun</h3>
+        <div class="row"><label for="time">Time of day</label><span class="val" id="timev"></span><input type="range" id="time" min="5" max="21" step="0.25"></div>
+        <div class="row"><label for="facing">The garden faces</label><span class="val"></span><select id="facing"><option value="S">South</option><option value="SW">South-west</option><option value="W">West</option><option value="NW">North-west</option><option value="N">North</option><option value="NE">North-east</option><option value="E">East</option><option value="SE">South-east</option></select><span class="hint">Watch when the house shades the panels. A rough summer sun path, not a solar survey.</span></div>
+      </div>
+    </div>
+
+    <div class="tabpane" data-pane="check">
+      <ul class="check" id="checks"></ul>
+      <div class="stats" id="stats"></div>
+      <p class="note" id="checkNote">Limits from the General Permitted Development Order (England), Schedule 2, Part 1, Class A, and the householder technical guidance. Roof-area rule from the Building Regulations, Schedule 2, Class 7. Rain yield: area × rainfall × 0.81, England average 870 mm. Solar yield is a rough UK figure of 850 kWh per kWp a year.</p>
+      <div class="group" style="margin-top:.6rem">
+        <div class="row"><label for="rain">Local annual rainfall</label><span class="val" id="rainv"></span><input type="range" id="rain" min="500" max="1300" step="10"></div>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+(function(){
+'use strict';
+// ---------- state ----------
+const S = { W:4.6, D:5.95, Hh:2.95, He:2.80, plot:5.2, detached:false, facing:'S', time:13, rain:870,
+  solar:true, water:true, rainOn:false, planting:false, limits:true, dims:true, neighbours:true, person:true, furniture:false };
+const POST=0.10, BEAM=0.15, PURLIN=0.10, DECK=0.05, GUTTER_R=0.06, PANEL_W=1.65, PANEL_H=1.0, PANEL_KWP=0.25, MARGIN=0.4;
+
+// ---------- renderer / scene ----------
+const canvas=document.getElementById('c');
+const renderer=new THREE.WebGLRenderer({canvas, antialias:true, alpha:false});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, 2));
+renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+renderer.outputEncoding=THREE.sRGBEncoding;
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(45, 1, 0.1, 300);
+const controls=new THREE.OrbitControls(camera, canvas);
+controls.enableDamping=true; controls.dampingFactor=0.08; controls.maxPolarAngle=Math.PI/2-0.01; controls.minDistance=2; controls.maxDistance=60;
+controls.target.set(0,1.4,-3);
+window.__patio={renderer,scene,camera,controls,state:S,setView:(n)=>setView(n),groups:()=>attachG};
+
+const isDark=()=>false; // the site is light only
+const hemi=new THREE.HemisphereLight(0xcfe6f5, 0x5f8a45, 0.55); scene.add(hemi);
+const sun=new THREE.DirectionalLight(0xfff1d8, 1.0); sun.castShadow=true;
+const small=window.matchMedia('(max-width: 700px)').matches;
+sun.shadow.mapSize.set(small?1024:2048, small?1024:2048);
+sun.shadow.camera.left=-16; sun.shadow.camera.right=16; sun.shadow.camera.top=16; sun.shadow.camera.bottom=-16; sun.shadow.camera.near=1; sun.shadow.camera.far=120; sun.shadow.bias=-0.0008; sun.shadow.normalBias=0.02; sun.shadow.camera.updateProjectionMatrix();
+scene.add(sun); scene.add(sun.target);
+const ambient=new THREE.AmbientLight(0xffffff, 0.12); scene.add(ambient);
+
+// ---------- materials ----------
+const M={
+  grass:new THREE.MeshStandardMaterial({color:0x76a35a, roughness:1}),
+  paving:new THREE.MeshStandardMaterial({color:0xb8b2a6, roughness:.95}),
+  brick:new THREE.MeshStandardMaterial({color:0xa06b52, roughness:.95}),
+  brick2:new THREE.MeshStandardMaterial({color:0xb27e66, roughness:.95}),
+  tile:new THREE.MeshStandardMaterial({color:0x6b5853, roughness:.9}),
+  glass:new THREE.MeshStandardMaterial({color:0x2b3a44, roughness:.2, metalness:.3}),
+  door:new THREE.MeshStandardMaterial({color:0x2f4d3a, roughness:.7}),
+  fence:new THREE.MeshStandardMaterial({color:0x8f6f4b, roughness:.95}),
+  steel:new THREE.MeshStandardMaterial({color:0x9aa5ad, roughness:.45, metalness:.6}),
+  deck:new THREE.MeshStandardMaterial({color:0x62717c, roughness:.6, metalness:.35}),
+  flash:new THREE.MeshStandardMaterial({color:0x3f4a52, roughness:.6, metalness:.4}),
+  pv:new THREE.MeshStandardMaterial({color:0x14213d, roughness:.25, metalness:.4}),
+  pvFrame:new THREE.MeshStandardMaterial({color:0xc9ced2, roughness:.5, metalness:.5}),
+  gutter:new THREE.MeshStandardMaterial({side:THREE.DoubleSide, color:0x4d5a63, roughness:.5, metalness:.5}),
+  tank:new THREE.MeshStandardMaterial({color:0xe9eef2, roughness:.5, transparent:true, opacity:.55}),
+  water:new THREE.MeshStandardMaterial({color:0x2a7bba, roughness:.3, transparent:true, opacity:.6}),
+  overflow:new THREE.MeshStandardMaterial({color:0x38c6f4, roughness:.5}),
+  cage:new THREE.LineBasicMaterial({color:0x6b7a85}),
+  pallet:new THREE.MeshStandardMaterial({color:0x8a6c4a, roughness:.9}),
+  body:new THREE.MeshStandardMaterial({color:0x2b3a44, roughness:.9}),
+  skin:new THREE.MeshStandardMaterial({color:0xe6c3a1, roughness:.9}),
+  wood:new THREE.MeshStandardMaterial({color:0x9c7a55, roughness:.9}),
+  pot:new THREE.MeshStandardMaterial({color:0xb5653f, roughness:.95}),
+  leaf:new THREE.MeshStandardMaterial({color:0x3f8f3f, roughness:.9}),
+  leaf2:new THREE.MeshStandardMaterial({color:0x5aa64a, roughness:.9}),
+  limit:new THREE.MeshBasicMaterial({color:0x075eb8, transparent:true, opacity:.12, side:THREE.DoubleSide, depthWrite:false}),
+  limitLine:new THREE.LineBasicMaterial({color:0x075eb8}),
+  dim:new THREE.LineBasicMaterial({color:0x0a1b33}),
+  rain:new THREE.PointsMaterial({color:0x7fb8e8, size:0.07, transparent:true, opacity:.85, sizeAttenuation:true}),
+};
+
+Object.values(M).forEach(m=>{ if(m.color && (m.isMeshStandardMaterial||m.isMeshBasicMaterial)) m.color.convertSRGBToLinear(); });
+
+// ---------- helpers ----------
+function box(w,h,d,mat,x,y,z,shadow){ const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat); m.position.set(x,y,z); m.castShadow=shadow!==false; m.receiveShadow=true; return m; }
+function disposeGroup(g){ g.traverse(o=>{ if(o.geometry) o.geometry.dispose(); if(o.material && o.material.map && o.userData.ownMap) o.material.map.dispose(); }); while(g.children.length) g.remove(g.children[0]); }
+const labelCache={};
+function label(text, color){
+  const key=text+'|'+(color||'');
+  const LH=0.026;
+  if(labelCache[key]) { const s=new THREE.Sprite(labelCache[key].mat); s.scale.set(LH*labelCache[key].aspect, LH, 1); s.renderOrder=10; return s; }
+  const c=document.createElement('canvas'); const pad=18; const fs=44;
+  const ctx=c.getContext('2d'); ctx.font=`700 ${fs}px ui-sans-serif, system-ui, sans-serif`;
+  const tw=Math.ceil(ctx.measureText(text).width); c.width=tw+pad*2; c.height=fs+pad*1.4;
+  ctx.font=`700 ${fs}px ui-sans-serif, system-ui, sans-serif`;
+  ctx.fillStyle='rgba(255,255,255,.92)'; roundRect(ctx,1,1,c.width-2,c.height-2,10); ctx.fill();
+  ctx.strokeStyle=color||'#0a1b33'; ctx.lineWidth=3; roundRect(ctx,1.5,1.5,c.width-3,c.height-3,10); ctx.stroke();
+  ctx.fillStyle=color||'#0a1b33'; ctx.textBaseline='middle'; ctx.fillText(text,pad,c.height/2+2);
+  const tex=new THREE.CanvasTexture(c); tex.encoding=THREE.sRGBEncoding; tex.minFilter=THREE.LinearFilter;
+  const mat=new THREE.SpriteMaterial({map:tex, depthTest:false, transparent:true, sizeAttenuation:false}); labelCache[key]={mat, aspect:c.width/c.height};
+  const s=new THREE.Sprite(mat); s.scale.set(LH*c.width/c.height, LH, 1); s.renderOrder=10; return s;
+}
+function roundRect(ctx,x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+function line(points, mat){ const g=new THREE.BufferGeometry().setFromPoints(points.map(p=>new THREE.Vector3(...p))); return new THREE.Line(g, mat); }
+function dimension(a,b,text,offset,color){ // a,b arrays; offset vector for label
+  const g=new THREE.Group(); g.add(line([a,b], M.dim));
+  const ab=new THREE.Vector3(b[0]-a[0],b[1]-a[1],b[2]-a[2]).normalize();
+  const up=Math.abs(ab.y)>.9? new THREE.Vector3(1,0,0): new THREE.Vector3(0,1,0);
+  const t=new THREE.Vector3().crossVectors(ab,up).normalize().multiplyScalar(0.12);
+  for(const p of [a,b]){ g.add(line([[p[0]-t.x,p[1]-t.y,p[2]-t.z],[p[0]+t.x,p[1]+t.y,p[2]+t.z]], M.dim)); }
+  const l=label(text,color); l.position.set((a[0]+b[0])/2+offset[0],(a[1]+b[1])/2+offset[1],(a[2]+b[2])/2+offset[2]); g.add(l); return g;
+}
+
+// ---------- static world ----------
+const ground=new THREE.Mesh(new THREE.PlaneGeometry(80,80), M.grass); ground.rotation.x=-Math.PI/2; ground.receiveShadow=true; scene.add(ground);
+const houseG=new THREE.Group(); scene.add(houseG);
+const neighbourG=new THREE.Group(); scene.add(neighbourG);
+const patioG=new THREE.Group(); scene.add(patioG);
+const attachG={solar:new THREE.Group(), water:new THREE.Group(), planting:new THREE.Group(), person:new THREE.Group(), furniture:new THREE.Group(), limits:new THREE.Group(), dims:new THREE.Group()};
+Object.values(attachG).forEach(g=>scene.add(g));
+
+function buildHouse(g, x, mat, withDoor){
+  disposeGroup(g);
+  const P=S.plot, depth=7, eaves=5.4, ridge=2.3;
+  g.add(box(P, eaves, depth, mat, x, eaves/2, depth/2));
+  // pitched roof as an extruded triangle along x
+  const shape=new THREE.Shape(); shape.moveTo(-0.15, 0); shape.lineTo(depth+0.15, 0); shape.lineTo(depth/2, ridge); shape.closePath();
+  const geo=new THREE.ExtrudeGeometry(shape,{depth:P+0.1, bevelEnabled:false}); geo.rotateY(-Math.PI/2); // extrude along -x
+  const roof=new THREE.Mesh(geo, M.tile); roof.position.set(x+P/2+0.05, eaves, 0); roof.castShadow=true; roof.receiveShadow=true; g.add(roof);
+  // rear face openings (z = -0.01)
+  g.add(box(1.2,1.2,0.04,M.glass, x-P*0.22, 3.9, -0.02, false));
+  g.add(box(1.4,1.3,0.04,M.glass, x+P*0.22, 1.5, -0.02, false));
+  if(withDoor) g.add(box(0.9,2.1,0.05,M.door, x-P*0.22, 1.05, -0.025, false));
+}
+function buildNeighbours(){
+  disposeGroup(neighbourG);
+  const P=S.plot;
+  for(const sgn of [-1,1]){
+    const hg=new THREE.Group(); buildHouse(hg, sgn*P, M.brick2, false); neighbourG.add(hg);
+    // fence on the boundary, garden side
+    const f=box(0.05,1.8,14,M.fence, sgn*P/2, 0.9, -7); neighbourG.add(f);
+    const cap=box(0.12,0.05,14,M.wood, sgn*P/2, 1.82, -7, false); neighbourG.add(cap);
+  }
+}
+
+// ---------- parametric patio ----------
+let roofInfo={};
+function buildPatio(){
+  disposeGroup(patioG); Object.values(attachG).forEach(disposeGroup);
+  const W=S.W, D=S.D, Hh=S.Hh, He=Math.min(S.He, S.Hh-0.1);
+  const Dr=D-GUTTER_R;                 // roof plan length (gutter outer edge sits at D)
+  const theta=Math.atan2(Hh-He, Dr);   // slope angle
+  const L=Dr/Math.cos(theta);          // roof length along slope
+  const topAt=z=>Hh-(Hh-He)*(Math.abs(z)/Dr); // roof top surface height at plan depth z
+  roofInfo={W,D,Hh,He,Dr,theta,L,topAt,area:W*D};
+
+  // slab
+  patioG.add(box(W+0.4, 0.05, D+0.2, M.paving, 0, 0.025, -(D+0.2)/2, false));
+
+  // roof group: pivot at wall/top-surface line, rotated so it falls toward -z
+  const roof=new THREE.Group(); roof.position.set(0,Hh,0); roof.rotation.x=-theta; patioG.add(roof);
+  roof.add(box(W, DECK, L, M.deck, 0, -DECK/2, -L/2));
+  const purlinXs=[-W/2+0.25, 0, W/2-0.25];
+  for(const px of purlinXs) roof.add(box(PURLIN, PURLIN, L-0.1, M.steel, px, -DECK-PURLIN/2, -L/2));
+  const beamZs=[-0.25, -(L-0.25)];
+  for(const bz of beamZs) roof.add(box(W-0.04, BEAM, BEAM, M.steel, 0, -DECK-PURLIN-BEAM/2, bz));
+  roof.userData.zHouse=beamZs[0]; roof.userData.zGarden=beamZs[1];
+  // flashing strip against the house
+  patioG.add(box(W+0.1, 0.16, 0.035, M.flash, 0, Hh+0.09, -0.018, false));
+
+  // posts under the beams
+  const under=DECK+PURLIN+BEAM; // from top surface down to beam underside (approx; ignores tilt)
+  for(const [zb] of [[beamZs[0]],[beamZs[1]]]){
+    const zPlan=zb*Math.cos(theta); const h=topAt(zPlan)-under-0.02;
+    for(const sx of [-1,1]) patioG.add(box(POST,h,POST,M.steel, sx*(W/2-0.15), h/2, zPlan));
+    // pad foundations (just below ground, drawn as a lip)
+    for(const sx of [-1,1]) patioG.add(box(0.6,0.06,0.6,M.paving, sx*(W/2-0.15), 0.03, zPlan, false));
+  }
+
+  // ---- solar panels ----
+  const usableW=W-2*MARGIN, usableL=L-2*MARGIN, gap=0.03;
+  const layouts=[[PANEL_W,PANEL_H],[PANEL_H,PANEL_W]].map(([pw,pl])=>{ const cols=Math.floor((usableW+gap)/(pw+gap)), rows=Math.floor((usableL+gap)/(pl+gap)); return {pw,pl,cols,rows,n:Math.max(0,cols)*Math.max(0,rows)}; });
+  const lay=layouts[0].n>=layouts[1].n?layouts[0]:layouts[1];
+  roofInfo.panels=lay.n; roofInfo.kwp=lay.n*PANEL_KWP;
+  if(lay.n>0){
+    const totalW=lay.cols*lay.pw+(lay.cols-1)*gap, totalL=lay.rows*lay.pl+(lay.rows-1)*gap;
+    const x0=-totalW/2+lay.pw/2, z0=-MARGIN-(usableL-totalL)/2-lay.pl/2;
+    const pg=new THREE.Group(); pg.position.copy(roof.position); pg.rotation.copy(roof.rotation);
+    for(let r=0;r<lay.rows;r++) for(let c=0;c<lay.cols;c++){
+      const x=x0+c*(lay.pw+gap), z=z0-r*(lay.pl+gap);
+      pg.add(box(lay.pw, 0.035, lay.pl, M.pvFrame, x, 0.075, z));
+      pg.add(box(lay.pw-0.06, 0.012, lay.pl-0.06, M.pv, x, 0.099, z, false));
+      // rails
+      pg.add(box(0.04,0.06,lay.pl*0.9,M.pvFrame, x-lay.pw*0.3, 0.03, z, false)); pg.add(box(0.04,0.06,lay.pl*0.9,M.pvFrame, x+lay.pw*0.3, 0.03, z, false));
+    }
+    attachG.solar.add(pg);
+  }
+
+  // ---- water: gutter, downpipe, tank ----
+  const zg=-(D-GUTTER_R); const yg=He-0.02-GUTTER_R;
+  const gutter=new THREE.Mesh(new THREE.CylinderGeometry(GUTTER_R,GUTTER_R,W+0.1,16,1,false,0,Math.PI), M.gutter); gutter.rotation.z=-Math.PI/2; gutter.position.set(0,yg,zg); gutter.castShadow=true; attachG.water.add(gutter);
+  const gutterBack=box(W+0.1,0.02,GUTTER_R*2,M.gutter,0,yg-GUTTER_R+0.01,zg,false); attachG.water.add(gutterBack);
+  const xd=W/2-0.42, zd=zg-0.02;
+  const tankTop=1.16+0.15;
+  const dp=new THREE.Mesh(new THREE.CylinderGeometry(0.035,0.035,yg-tankTop,12), M.gutter); dp.position.set(xd, (yg+tankTop)/2, zd); dp.castShadow=true; attachG.water.add(dp);
+  // IBC tank: pallet + translucent cube + cage lines
+  const tx=W/2-0.7, tz=-(D-0.75);
+  attachG.water.add(box(1.2,0.15,1.0,M.pallet,tx,0.075,tz));
+  const tank=box(1.18,1.16,0.98,M.tank,tx,0.15+0.58,tz); attachG.water.add(tank);
+  const cage=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(1.2,1.18,1.0)), M.cage); cage.position.copy(tank.position); attachG.water.add(cage);
+  for(const k of [0.25,0.5,0.75]){ const ring=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(1.2,0.002,1.0)), M.cage); ring.position.set(tx,0.15+1.16*k,tz); attachG.water.add(ring); }
+  waterLevel=new THREE.Mesh(new THREE.BoxGeometry(1.1,1,0.9), M.water); waterLevel.position.set(tx,0,tz); attachG.water.add(waterLevel); setWaterLevel(tankLevel);
+
+  // overflow: pipe from the tank back along the ground to the existing gully by the house
+  const ox=W/2+0.12, oz0=tz, oz1=-0.35, oy=0.07;
+  attachG.water.add(box(0.07,0.07,Math.abs(oz0-oz1),M.overflow, ox, oy, (oz0+oz1)/2, false));
+  attachG.water.add(box(0.07,1.05,0.07,M.overflow, ox, 0.55, oz0, false));
+  attachG.water.add(box(0.3,0.07,0.3,M.flash, ox, 0.05, oz1+0.1, false));
+  { const _l=label('overflow to drain','#075eb8'); _l.position.set(ox,-0.1,-6.3); attachG.water.add(_l); }
+
+  // ---- planting: climbers on the garden-end posts ----
+  const zp=beamZs[1]*Math.cos(theta);
+  for(const sx of [-1,1]){
+    const px=sx*(W/2-0.15);
+    attachG.planting.add(box(0.5,0.42,0.5,M.pot,px,0.21+0.05,zp+0.02));
+    let y=0.55; let i=0;
+    while(y<topAt(zp)-0.55){ const r=0.16+0.08*Math.sin(i*1.7); const s=new THREE.Mesh(new THREE.SphereGeometry(r,10,8), i%2?M.leaf:M.leaf2); s.position.set(px+0.12*Math.sin(i*2.1), y, zp+0.12*Math.cos(i*1.3)); s.castShadow=true; attachG.planting.add(s); y+=0.28; i++; }
+  }
+
+  // ---- person ----
+  const pxp=-Math.min(0.9, W/2-0.5), pz=-Math.min(2.6, D-1.2);
+  const bodyM=new THREE.Mesh(new THREE.CylinderGeometry(0.17,0.2,1.45,14), M.body); bodyM.position.set(pxp,0.05+0.725,pz); bodyM.castShadow=true; attachG.person.add(bodyM);
+  const head=new THREE.Mesh(new THREE.SphereGeometry(0.12,14,12), M.skin); head.position.set(pxp,0.05+1.45+0.13,pz); head.castShadow=true; attachG.person.add(head);
+
+  // ---- furniture ----
+  const fx=Math.min(0.9, W/2-0.7), fz=-Math.min(3.4, D-1.4);
+  const top=new THREE.Mesh(new THREE.CylinderGeometry(0.5,0.5,0.04,24), M.wood); top.position.set(fx,0.05+0.74,fz); top.castShadow=true; attachG.furniture.add(top);
+  const leg=new THREE.Mesh(new THREE.CylinderGeometry(0.04,0.04,0.72,10), M.steel); leg.position.set(fx,0.05+0.36,fz); attachG.furniture.add(leg);
+  for(const [cx,cz] of [[fx-0.85,fz],[fx+0.85,fz]]){ attachG.furniture.add(box(0.44,0.06,0.44,M.wood,cx,0.05+0.45,cz)); attachG.furniture.add(box(0.06,0.5,0.44,M.wood,cx+(cx<fx?-0.19:0.19),0.05+0.72,cz)); for(const [lx,lz] of [[-0.18,-0.18],[0.18,-0.18],[-0.18,0.18],[0.18,0.18]]) attachG.furniture.add(box(0.03,0.45,0.03,M.steel,cx+lx,0.05+0.225,cz+lz,false)); }
+
+  // ---- limits ----
+  const Dlim=S.detached?8:6, P=S.plot;
+  const dplane=new THREE.Mesh(new THREE.PlaneGeometry(P+1.5,4.6), M.limit); dplane.position.set(0,2.3,-Dlim); attachG.limits.add(dplane);
+  attachG.limits.add(line([[-(P+1.5)/2,0,-Dlim],[(P+1.5)/2,0,-Dlim],[(P+1.5)/2,4.6,-Dlim],[-(P+1.5)/2,4.6,-Dlim],[-(P+1.5)/2,0,-Dlim]], M.limitLine));
+  { const _l=label(Dlim.toFixed(2)+' m limit','#075eb8'); _l.position.set(0,4.8,-Dlim); attachG.limits.add(_l); }
+  const hplane=new THREE.Mesh(new THREE.PlaneGeometry(P+1.5,Dlim+0.6), M.limit); hplane.rotation.x=-Math.PI/2; hplane.position.set(0,4.0,-(Dlim-0.6)/2); attachG.limits.add(hplane);
+  attachG.limits.add(line([[-(P+1.5)/2,4,0.6],[(P+1.5)/2,4,0.6],[(P+1.5)/2,4,-Dlim],[-(P+1.5)/2,4,-Dlim],[-(P+1.5)/2,4,0.6]], M.limitLine));
+  { const _l=label('4.00 m limit','#075eb8'); _l.position.set(-(P+1.5)/2+0.3,4.2,-1.5); attachG.limits.add(_l); }
+  for(const sx of [-1,1]){ attachG.limits.add(line([[sx*P/2,3,0],[sx*P/2,3,-Dlim]], M.limitLine)); }
+  { const _l=label('3.00 m eaves limit','#075eb8'); _l.position.set(P/2,3.2,-Dlim+1.2); attachG.limits.add(_l); }
+
+  // ---- dimensions ----
+  const xr=W/2+0.55;
+  attachG.dims.add(dimension([xr,0.06,0],[xr,0.06,-D], D.toFixed(2)+' m deep', [0.3,0.25,0], null));
+  const xl=-W/2-0.45;
+  attachG.dims.add(dimension([xl,0,-0.2],[xl,Hh,-0.2], Hh.toFixed(2)+' m at house', [-0.1,0.3,0], null));
+  attachG.dims.add(dimension([xl,0,-(D-0.25)],[xl,He,-(D-0.25)], He.toFixed(2)+' m eaves', [-0.1,0.3,-0.3], null));
+  attachG.dims.add(dimension([-W/2,Hh+0.5,0.3],[W/2,Hh+0.5,0.3], W.toFixed(2)+' m wide', [0,0.3,0], null));
+  applyVisibility();
+}
+let waterLevel=null, tankLevel=0.35;
+function setWaterLevel(f){ if(!waterLevel) return; const h=Math.max(0.02, f*1.1); waterLevel.scale.y=h; waterLevel.position.y=0.15+0.03+h/2; }
+function applyVisibility(){
+  attachG.solar.visible=S.solar; attachG.water.visible=S.water; attachG.planting.visible=S.planting; attachG.person.visible=S.person; attachG.furniture.visible=S.furniture; attachG.limits.visible=S.limits; attachG.dims.visible=S.dims; neighbourG.visible=S.neighbours; rainPts.visible=S.rainOn;
+}
+
+// ---------- rain ----------
+const RAIN_N=small?700:1400;
+const rainGeo=new THREE.BufferGeometry(); const rainPos=new Float32Array(RAIN_N*3);
+for(let i=0;i<RAIN_N;i++){ rainPos[i*3]=(Math.random()-0.5)*22; rainPos[i*3+1]=Math.random()*10; rainPos[i*3+2]=2-Math.random()*16; }
+rainGeo.setAttribute('position', new THREE.BufferAttribute(rainPos,3));
+const rainPts=new THREE.Points(rainGeo, M.rain); scene.add(rainPts);
+function stepRain(dt){
+  const a=rainGeo.attributes.position.array; const {W,D,topAt}=roofInfo;
+  for(let i=0;i<RAIN_N;i++){ let y=a[i*3+1]-dt*7.5; const x=a[i*3], z=a[i*3+2];
+    const onRoof=Math.abs(x)<=W/2 && z<=0 && z>=-D; const floor=onRoof? topAt(z)+0.03 : 0.02;
+    if(y<floor){ y=9+Math.random()*2; a[i*3]=(Math.random()-0.5)*22; a[i*3+2]=2-Math.random()*16; }
+    a[i*3+1]=y; }
+  rainGeo.attributes.position.needsUpdate=true;
+  if(S.water){ tankLevel=Math.min(0.95, tankLevel+dt*0.02); setWaterLevel(tankLevel); }
+}
+
+// ---------- sun ----------
+const DIRS={N:0,NE:45,E:90,SE:135,S:180,SW:225,W:270,NW:315};
+function updateSun(){
+  const t=S.time; const f=(t-5.5)/15.5; const el=Math.max(2, 62*Math.sin(Math.PI*Math.min(1,Math.max(0,f))))*Math.PI/180; const az=(60+240*f)*Math.PI/180;
+  // world frame: garden direction (-z) points to compass bearing DIRS[facing]
+  const b=DIRS[S.facing]*Math.PI/180; // bearing of -z
+  // north vector: rotate (-z) by -b about y. In this frame, east = north rotated +90° clockwise viewed from above.
+  const n=new THREE.Vector3(-Math.sin(b),0,-Math.cos(b)); // bearing 0 => (0,0,-1)
+  const e=new THREE.Vector3(-Math.sin(b+Math.PI/2),0,-Math.cos(b+Math.PI/2));
+  const dir=new THREE.Vector3().addScaledVector(e,Math.cos(el)*Math.sin(az)).addScaledVector(n,Math.cos(el)*Math.cos(az)); dir.y=Math.sin(el);
+  sun.position.copy(dir.multiplyScalar(40)); sun.target.position.set(0,0,-3);
+  const low=Math.sin(el); sun.intensity=0.3+0.85*Math.min(1,low*1.6); sun.color.setHSL(0.09, 0.6, 0.62+0.3*Math.min(1,low*2));
+  const dark=isDark();
+  const sky=dark? new THREE.Color(0x141c22) : new THREE.Color().setHSL(0.57, 0.5, 0.62+0.18*Math.min(1,low*2));
+  scene.background=sky; hemi.intensity=dark?0.4:0.55; ambient.intensity=dark?0.08:0.12;
+  document.getElementById('timev').textContent=fmtTime(t);
+}
+function fmtTime(t){ const h=Math.floor(t), m=Math.round((t-h)*60); return String(h).padStart(2,'0')+':'+String(m).padStart(2,'0'); }
+
+// ---------- checks ----------
+function evaluate(){
+  const Dlim=S.detached?8:6; const gap=(S.plot-S.W)/2; const near=gap<2; const He=Math.min(S.He,S.Hh-0.1);
+  const top=S.Hh+(S.solar?0.10:0); const area=S.W*S.D; const eps=1e-6;
+  const rows=[
+    {k:'Depth beyond the original rear wall', lim:'limit '+Dlim.toFixed(2)+' m, '+(S.detached?'detached house':'attached house'), v:S.D.toFixed(2)+' m', ok:S.D<=Dlim+eps},
+    {k:'Highest point'+(S.solar?', top of the panels':''), lim:'limit 4.00 m, measured to anything above the roof', v:top.toFixed(2)+' m', ok:top<=4+eps},
+    {k:'Roof edge height, highest point', lim: near? 'limit 3.00 m: the roof edge is within 2 m of a boundary ('+gap.toFixed(2)+' m gap), so the whole edge counts' : 'no 3 m rule: more than 2 m from both boundaries', v:Math.max(S.Hh,He).toFixed(2)+' m', ok:!near||Math.max(S.Hh,He)<=3+eps},
+    {k:'Width against the house', lim:'never wider than the house', v:S.W.toFixed(2)+' m', ok:S.W<=S.plot+eps},
+    {k:'Roof area', lim: area<=30? 'under 30 m² and open-sided: may be exempt from building regulations (Class 7)' : 'over 30 m²: full building regulations apply', v:area.toFixed(1)+' m²', ok:true, info:area>30},
+    {k:'Gutter', lim: area<=37? '100 mm half-round with a 63 mm outlet covers up to 37 m²' : 'over 37 m²: a larger gutter or two outlets', v:area<=37?'100 / 63 mm':'bigger', ok:true, info:area>37},
+  ];
+  const ul=document.getElementById('checks'); ul.innerHTML='';
+  let allOk=true;
+  for(const r of rows){ if(!r.ok) allOk=false; const li=document.createElement('li'); li.className=r.ok?(r.info?'info':''):'bad'; li.innerHTML=`<span class="dot"></span><span>${r.k}<span class="lim">${r.lim}</span></span><span class="v">${r.v}</span>`; ul.appendChild(li); }
+  const litres=Math.round(area*S.rain*0.81/100)*100; const kwp=roofInfo.kwp||0; const kwh=Math.round(kwp*850/50)*50;
+  const stats=document.getElementById('stats');
+  stats.innerHTML=`
+    <div class="stat"><span>Rain captured</span><b>${litres.toLocaleString('en-GB')} L/yr</b><small>${area.toFixed(1)} m² × ${S.rain} mm × 0.81</small></div>
+    <div class="stat"><span>Solar</span><b>${S.solar?(roofInfo.panels+' panels · '+kwp.toFixed(2)+' kWp'):'off'}</b><small>${S.solar?('≈ '+kwh.toLocaleString('en-GB')+' kWh/yr · 400 mm edge margin'):'toggle in Attach'}</small></div>
+    <div class="stat"><span>Inverter</span><b>${S.solar?(kwp>3.68?'G99 needed':'G98, ≤ 3.68 kW'):'—'}</b><small>${S.solar?(kwp>3.68?'over 16 A per phase: apply to the DNO first':'connect, then notify the DNO within 28 days'):''}</small></div>
+    <div class="stat"><span>Fees</span><b>£310</b><small>prior approval, from 8 December 2026</small></div>`;
+  const badge=document.getElementById('badge'); badge.textContent=allOk?'Inside every limit':'Over a limit'; badge.className='badge'+(allOk?'':' bad');
+  // paint the values
+  for(const [id,v,bad] of [['Wv',S.W.toFixed(2)+' m',S.W>S.plot],['Dv',S.D.toFixed(2)+' m',S.D>Dlim],['Hhv',S.Hh.toFixed(2)+' m',top>4||(near&&S.Hh>3)],['Hev',He.toFixed(2)+' m',near&&He>3],['plotv',S.plot.toFixed(1)+' m',false],['rainv',S.rain+' mm',false]]){ const el=document.getElementById(id); el.textContent=v; el.classList.toggle('bad',!!bad); }
+  M.limit.opacity=allOk?0.12:0.22;
+}
+
+// ---------- camera views ----------
+let tween=null;
+function flyTo(pos, target, ms){ tween={p0:camera.position.clone(), t0:controls.target.clone(), p1:new THREE.Vector3(...pos), t1:new THREE.Vector3(...target), start:performance.now(), ms:ms||700}; }
+const VIEWS={
+  overview:()=>[[ -9.5, 7, -15],[0,1.4,-3]],
+  nextdoor:()=>[[ S.plot/2+3.5, 1.7, -6],[0,2.6,-3]],
+  section:()=>[[ 15, 2.4, -3],[0,2.0,-3]],
+  plan:()=>[[0.001, 26, -3.2],[0,0,-3.2]],
+  patio:()=>[[ 0.4, 1.6, -1.0],[0.2,1.5,-6.5]],
+  street:()=>[[ 1.5, 1.7, -13],[0,2.0,-2]],
+};
+function viewFor(name){ const [p,t]=VIEWS[name](); const k=camera.aspect<1?1.6:1; if(name==='patio') return [p,t]; return [[t[0]+(p[0]-t[0])*k, t[1]+(p[1]-t[1])*k, t[2]+(p[2]-t[2])*k], t]; }
+function setView(name){ const [p,t]=viewFor(name); flyTo(p,t,800); }
+
+// ---------- UI wiring ----------
+const $=id=>document.getElementById(id);
+function bindRange(id,key,after){ const el=$(id); el.value=S[key]; el.addEventListener('input',()=>{ S[key]=parseFloat(el.value); if(key==='Hh' && S.He>S.Hh-0.1){ S.He=+(S.Hh-0.1).toFixed(2); $('He').value=S.He; } if(key==='He' && S.He>S.Hh-0.1){ S.He=+(S.Hh-0.1).toFixed(2); el.value=S.He; } if(key==='plot' && S.W>S.plot){ S.W=S.plot; $('W').value=S.W; } after(); }); }
+bindRange('W','W',()=>{buildPatio();evaluate();});
+bindRange('D','D',()=>{buildPatio();evaluate();});
+bindRange('Hh','Hh',()=>{buildPatio();evaluate();});
+bindRange('He','He',()=>{buildPatio();evaluate();});
+bindRange('plot','plot',()=>{buildHouse(houseG,0,M.brick,true);buildNeighbours();buildPatio();evaluate();});
+bindRange('time','time',()=>updateSun());
+bindRange('rain','rain',()=>evaluate());
+$('kind').value=S.detached?'detached':'attached'; $('kind').addEventListener('change',e=>{S.detached=e.target.value==='detached'; buildPatio(); evaluate();});
+$('facing').value=S.facing; $('facing').addEventListener('change',e=>{S.facing=e.target.value; updateSun();});
+for(const [id,key] of [['t-solar','solar'],['t-water','water'],['t-rain','rainOn'],['t-planting','planting'],['t-limits','limits'],['t-dims','dims'],['t-neighbours','neighbours'],['t-person','person'],['t-furniture','furniture']]){ const el=$(id); el.checked=S[key]; el.addEventListener('change',()=>{S[key]=el.checked; applyVisibility(); evaluate();}); }
+document.querySelectorAll('.tabs [role=tab]').forEach(b=>b.addEventListener('click',()=>{ document.querySelectorAll('.tabs [role=tab]').forEach(x=>x.setAttribute('aria-selected',x===b)); document.querySelectorAll('.tabpane').forEach(p=>p.classList.toggle('active',p.dataset.pane===b.dataset.tab)); $('panel').classList.remove('collapsed'); }));
+document.querySelectorAll('.views button').forEach(b=>b.addEventListener('click',()=>setView(b.dataset.view)));
+$('collapseBtn').addEventListener('click',()=>{ const p=$('panel'); p.classList.toggle('collapsed'); $('collapseBtn').textContent=p.classList.contains('collapsed')?'▴':'▾'; });
+
+// ---------- resize / loop ----------
+function resize(){ const w=canvas.clientWidth||window.innerWidth, h=canvas.clientHeight||window.innerHeight; renderer.setSize(w,h,false); camera.aspect=w/h; camera.fov=camera.aspect<1?55:45; camera.updateProjectionMatrix(); }
+window.addEventListener('resize',resize);
+let last=performance.now();
+function loop(now){
+  const dt=Math.min(0.05,(now-last)/1000); last=now;
+  if(tween){ const k=Math.min(1,(now-tween.start)/tween.ms); const e=k<.5?2*k*k:-1+(4-2*k)*k; camera.position.lerpVectors(tween.p0,tween.p1,e); controls.target.lerpVectors(tween.t0,tween.t1,e); if(k>=1) tween=null; }
+  if(S.rainOn) stepRain(dt);
+  controls.update(); renderer.render(scene,camera); requestAnimationFrame(loop);
+}
+
+// ---------- go ----------
+resize();
+buildHouse(houseG,0,M.brick,true); buildNeighbours(); buildPatio(); updateSun(); evaluate();
+const [p0,t0]=viewFor('overview'); camera.position.set(...p0); controls.target.set(...t0);
+if(window.innerWidth<900){ $('panel').classList.add('collapsed'); $('collapseBtn').textContent='▴'; }
+requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>

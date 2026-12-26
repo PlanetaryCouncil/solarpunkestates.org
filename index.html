@@ -179,6 +179,12 @@
     .project p { color: rgba(255,255,255,0.86); margin-top: 8px; font-size: 0.96rem; }
     .project .tag { font-family: var(--font-display); font-size: 0.74rem; letter-spacing: 0.18em; text-transform: uppercase; color: #9ad8ff; }
 
+    .plan-card { margin-top: 24px; background: var(--card); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; display: grid; grid-template-columns: 1fr 1fr; }
+    .plan-card img { width: 100%; height: 100%; object-fit: cover; }
+    .plan-card .body { padding: 36px; align-self: center; }
+    .plan-card h3 { font-size: 1.5rem; }
+    .plan-card p { color: var(--ink-soft); margin: 10px 0 24px; }
+
     /* ---------- recruit ---------- */
     .recruit { background: transparent; }
     .recruit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; }
@@ -239,7 +245,8 @@
       .hero-art img { width: min(64vw, 200px); height: auto; }
       .hero h1 { font-size: clamp(2.05rem, 9vw, 3.2rem); }
       .split.rev .split-media { order: 0; }
-      .pillars, .projects { grid-template-columns: 1fr; }
+      .pillars, .projects, .plan-card { grid-template-columns: 1fr; }
+      .plan-card .body { padding: 24px; }
       .brand { min-height: 44px; }
       .nav-toggle { min-width: 44px; min-height: 44px; display: grid; place-items: center; }
       .nav-links.open a { min-height: 48px; display: flex; align-items: center; }
@@ -253,6 +260,7 @@
       .hero-actions { flex-direction: column; }
       .hero-actions .button { width: 100%; justify-content: center; min-height: 48px; }
       .foot-links a { padding: 10px 0; }
+      .plan-card .button { width: 100%; justify-content: center; min-height: 48px; }
     }
     @media (prefers-reduced-motion: reduce) {
       .reveal { opacity: 1; transform: none; transition: none; }
@@ -275,6 +283,7 @@
         <a href="#regenhands">Climate Jobs</a>
         <a href="#rent">Room for Rent</a>
         <a href="#projects">Projects</a>
+        <a href="/planning-permission/">Planning permission</a>
         <a class="nav-cta" href="#join">Join us</a>
       </div>
       <button class="nav-toggle" id="navtoggle" aria-label="Toggle menu">☰</button>
@@ -428,9 +437,10 @@
   <section id="projects">
     <div class="shell">
       <div class="section-head reveal">
-        <span class="eyebrow">Construction · 3 buildings planned</span>
+        <span class="eyebrow">Construction · 3 buildings and a solar roof planned</span>
         <h2>Our projects.</h2>
         <p>We invite our friends and community to come and build something unique. One rabbit hole, endless possibilities.</p>
+        <p>We don't know yet which one comes first. We have an appetite for all of them, but on our current budget it would be the Trash House. For now we do the basics, improve our cash flow, and then go all the way.</p>
       </div>
       <div class="projects">
         <article class="project reveal">
@@ -461,6 +471,31 @@
           </div>
         </article>
       </div>
+      <article class="plan-card reveal">
+        <img src="images/opt/solar-roof.jpg" width="1200" height="800" loading="lazy" alt="3D model of a steel patio roof with nine solar panels and a rainwater tank behind a terraced house">
+        <div class="body">
+          <h3>Solar Patio Roof</h3>
+          <p>A 6 m steel roof behind a terraced house, with reclaimed solar panels on top and rainwater tanks underneath. The plans are open: drawings, 3D model, budget and how we get it approved.</p>
+          <a class="button button-primary" href="/planning-permission/">See the plan →</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ HOUSING CREDITS ============ -->
+  <section class="signup" id="credits">
+    <div class="shell">
+      <div class="section-head center reveal">
+        <span class="eyebrow">Fund the build</span>
+        <h2>Pre-purchase your housing credits.</h2>
+        <p>Pay now for a stay later. Your money helps us build, and your credits go towards living here.</p>
+        <p>We're starting small. Leave your email and we'll talk about how much, when you'd like to stay and what happens if plans change. We'll put it in writing before you pay anything.</p>
+      </div>
+      <form class="reveal delay-1" action="https://formspree.io/f/mzdqwgby" method="POST">
+        <input type="hidden" name="source" value="solarpunkestates-housing-credits">
+        <input type="email" name="email" placeholder="you@example.com" required aria-label="Email address for housing credits">
+        <button class="button button-primary" type="submit">I'm interested →</button>
+      </form>
     </div>
   </section>
 
@@ -526,6 +561,8 @@
           <a href="#coliving">Coliving</a>
           <a href="#rent">Room for Rent</a>
           <a href="#projects">Projects</a>
+          <a href="/planning-permission/">Planning permission</a>
+          <a href="#credits">Housing credits</a>
           <a href="#join">Join us</a>
           <a href="https://regenhands.com" target="_blank" rel="noopener">RegenHands</a>
           <a href="https://instagram.com/solarpunkestates" target="_blank" rel="noopener">Instagram</a>

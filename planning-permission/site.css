@@ -1,0 +1,30 @@
+/* Shared by the /planning-permission/ pages. Colours match the homepage. */
+:root{
+  color-scheme:light;
+  --bg:#eef6ff; --surface:#fff; --surface-2:#e0eeff;
+  --ink:#0a1b33; --ink-2:#45607e; --ink-dim:#5c7590;
+  --blue:#0a7cff; --blue-deep:#075eb8; --cyan:#38c6f4;
+  --line:rgba(10,124,255,.22); --line-2:rgba(10,124,255,.14); --line-3:rgba(10,124,255,.40);
+  /* names used by the budget and 3D pages */
+  --leaf:#075eb8; --sun:#0a7cff; --rain:#38c6f4; --steel:#5c7590; --risk:#0a1b33;
+  --risk-soft:#fff; --focus:#0a7cff; --panel:rgba(255,255,255,.95);
+  --font:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+.nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(12px);background:rgba(238,246,255,.92);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top);line-height:1.65}
+.nav a{text-decoration:none;color:inherit}
+.nav-inner,.foot-inner{max-width:1160px;margin:0 auto;padding:0 24px}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;height:66px}
+.nav .brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.02em;min-height:44px;color:var(--ink)}
+.nav .brand img{width:38px;height:38px;border-radius:9px;display:block}
+.nav .brand b{color:var(--blue)}
+.sub{display:flex;gap:6px}
+.sub a{font-size:.9rem;font-weight:600;color:var(--ink-2);padding:0 14px;min-height:44px;display:flex;align-items:center;border-radius:999px;white-space:nowrap}
+.sub a:hover{color:var(--ink)}
+.sub a[aria-current]{background:#0a73e5;color:#fff}
+.sitefoot{border-top:1px solid var(--line);padding:36px 0 calc(36px + env(safe-area-inset-bottom));color:var(--ink-dim);font-size:.86rem}
+.sitefoot a{color:var(--blue-deep)}
+@media (max-width:640px){
+  .nav-inner{height:auto;flex-direction:column;align-items:stretch;gap:0;padding:6px 18px 8px}
+  .foot-inner{padding:0 18px}
+  .sub a{flex:1;justify-content:center;padding:0 8px}
+}
