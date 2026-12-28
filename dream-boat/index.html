@@ -51,7 +51,7 @@ button,a{font:inherit;color:inherit}
 .toggle{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--ink-soft);cursor:pointer}
 .toggle input{width:18px;height:18px;accent-color:var(--ink)}
 
-.row{margin-top:34px}
+.row{margin-top:34px;scroll-margin-top:120px}
 .rhead{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:5px solid var(--c);padding-top:10px;margin-bottom:12px}
 .rhead h2{font-weight:700;letter-spacing:-.01em;font-size:clamp(22px,4vw,32px);line-height:1;margin:0}
 .rhead p{margin:4px 0 0;color:var(--ink-soft);font-size:15px}
@@ -61,22 +61,26 @@ button,a{font:inherit;color:inherit}
 .track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:none;overscroll-behavior-x:contain}
 .track::-webkit-scrollbar{display:none}
 .cell{flex:none;scroll-snap-align:start;width:min(80vw,380px);display:flex;flex-direction:column;gap:8px}
+.save{align-self:flex-start;font-weight:700;font-size:14px;color:var(--ink);text-decoration:none;border:2px solid var(--ink);border-radius:999px;padding:5px 12px;min-height:36px;display:inline-flex;align-items:center}
+.save:hover,.zip:hover{background:var(--ink);color:#fff}
+.zip{text-decoration:none;color:var(--ink);font-size:13px;padding:6px 12px;min-height:40px;display:inline-flex;align-items:center}
+.rnav{flex-wrap:wrap}
 .note{font-size:13.5px;line-height:1.45;background:#fff8dc;border-left:4px solid var(--sun);padding:9px 11px;color:#4d3f0c}
 .note b{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em}
 .prog{height:3px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:6px}
 .prog i{display:block;height:100%;width:0;background:var(--c)}
-.foot{margin-top:44px;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:13px;color:var(--ink-soft)}
+.foot{margin-top:44px;font-size:14px!important;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:13px;color:var(--ink-soft)}
 .err{background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px}
 
 /* slide: everything in cqw so it exports at 1080x1350 */
 .slide{font-family:var(--slide-font);position:relative;width:100%;aspect-ratio:4/5;container-type:inline-size;overflow:hidden;border-radius:1.6cqw;background:var(--bg);color:var(--ink2);
   --k:var(--ink2)}
-.s-in{position:absolute;inset:0;padding:7cqw 7cqw 6cqw;display:flex;flex-direction:column}
+.s-in{position:absolute;inset:0;padding:7cqw 7cqw 15cqw;display:flex;flex-direction:column}
 .s-topic{font-weight:700;font-size:3.1cqw;display:flex;align-items:center;gap:2cqw;position:relative;z-index:1}
 .s-topic::before{content:"";width:5cqw;height:1.1cqw;background:var(--c)}
 .s-art{width:56cqw;margin:3cqw 0 0 auto;flex:none}
 .s-art svg{display:block;width:100%;height:auto;overflow:visible}
-.s-body{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:3.2cqw;padding-bottom:4cqw}
+.s-body{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:flex-end;gap:3.2cqw;padding-bottom:4cqw}
 .s-kick{font-weight:800;font-size:3.1cqw;text-transform:uppercase;letter-spacing:.08em;color:var(--c)}
 .s-body h3{font-stretch:118%;font-weight:900;font-size:8.6cqw;line-height:.98;letter-spacing:-.015em;margin:0;text-wrap:balance}
 .s-body p{margin:0;font-size:4.3cqw;line-height:1.36;font-weight:500;max-width:32ch}
@@ -84,9 +88,10 @@ button,a{font:inherit;color:inherit}
 .s-num .v{font-stretch:125%;font-weight:900;font-size:22cqw;line-height:.85;letter-spacing:-.03em}
 .s-num .u{font-stretch:115%;font-weight:800;font-size:6.4cqw}
 .s-num-l{font-weight:700;font-size:3.8cqw;line-height:1.3;max-width:32ch}
-.s-foot{display:flex;justify-content:space-between;align-items:center;font-size:2.9cqw;font-weight:600;padding-top:3cqw;border-top:.3cqw solid currentColor}
+.s-foot{position:absolute;left:7cqw;right:7cqw;bottom:6cqw;display:flex;justify-content:space-between;align-items:center;font-size:2.9cqw;font-weight:600;padding-top:3cqw;border-top:.3cqw solid currentColor}
 .s-foot .r{display:flex;align-items:center;gap:2.6cqw;font-weight:800;font-variant-numeric:tabular-nums}
 .stat .s-art,.flow .s-art{position:absolute;top:12cqw;right:6cqw;width:36cqw;margin:0}
+.caution .s-art{width:40cqw}
 .caution{background:var(--ink2);color:var(--bg);--k:var(--bg)}
 .caution .s-kick{color:var(--sun)}
 .s-flow{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
@@ -96,7 +101,7 @@ button,a{font:inherit;color:inherit}
 .cover .s-in{justify-content:flex-end;color:#fff;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.72) 82%)}
 .cover .s-topic::before{background:var(--sun)}
 .cover h3{font-stretch:125%;font-weight:900;font-size:9.2cqw;line-height:.95;letter-spacing:-.015em;margin:3cqw 0 2cqw;text-transform:uppercase;text-wrap:balance}
-.cover p{margin:0 0 5cqw;font-size:4.8cqw;font-weight:700;color:var(--sun)}
+.cover p{margin:0 0 2cqw;font-size:4.8cqw;font-weight:700;color:var(--sun)}
 .cover .s-foot{border-top-color:rgba(255,255,255,.6)}
 
 /* low-poly shades */
@@ -199,7 +204,7 @@ function slideHTML(c,sl,i,n){
   return `<div class="slide ${t}" style="${vars(c)}"><div class="s-in"><div class="s-topic">${esc(c.title)}</div>${art(sl.art)}<div class="s-body">${mid}</div>${foot}</div></div>`;
 }
 
-const footer=()=>`<div class="foot"><span>${esc(DATA.site.credit)}</span><span>Drafts for discussion and fact-checking, not for construction.</span></div>`;
+const footer=()=>`<div class="foot"><span>Draft social media carousels, made to get some clicks and attention. Free to download and reuse.</span><span>${esc(DATA.site.credit)} · Not for construction.</span></div>`;
 
 function boat(){
   const s=DATA.site;
@@ -210,9 +215,10 @@ function boat(){
     <p class="small" style="font-size:13px">Version ${esc(s.version)} · ${esc(s.status)}</p></div></header>
   ${DATA.carousels.map(c=>`<section class="row" style="${vars(c)}" id="row-${esc(c.id)}" aria-label="${esc(c.title)}">
     <div class="rhead"><div><h2>${esc(c.title)}</h2><p>${esc(c.short)}</p></div>
-      <div class="rnav"><span class="n" aria-live="off">01 / ${pad(c.slides.length)}</span>
+      <div class="rnav"><a class="pill zip" href="/dream-boat/png/${esc(c.id)}.zip" download>All ${c.slides.length} PNGs ↓</a><span class="n" aria-live="off">01 / ${pad(c.slides.length)}</span>
       <button class="arrow" data-d="-1" aria-label="Previous slide">‹</button><button class="arrow" data-d="1" aria-label="Next slide">›</button></div></div>
     <div class="track" tabindex="0">${c.slides.map((sl,i)=>`<div class="cell">${slideHTML(c,sl,i,c.slides.length)}
+      <a class="save" href="/dream-boat/png/${esc(c.id)}/${esc(c.id)}-${pad(i+1)}.png" download>Save PNG ↓</a>
       ${sl.verify?`<div class="note" ${review?"":"hidden"}><b>To verify</b>${esc(sl.verify)}</div>`:""}</div>`).join("")}</div>
     <div class="prog"><i></i></div></section>`).join("")}
   ${footer()}`;
