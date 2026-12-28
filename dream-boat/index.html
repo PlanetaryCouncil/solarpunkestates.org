@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dream Boat — Solarpunk Estates</title>
+<meta name="description" content="Three ideas for a warmer, cleaner, more sociable canal boat: a wood stove that stores heat in water, a toilet biodigester, and hammocks for guests.">
+<link rel="canonical" href="https://solarpunkestates.org/dream-boat/">
+<meta property="og:title" content="Dream Boat — Solarpunk Estates">
+<meta property="og:description" content="A wood stove that stores heat in water, a toilet biodigester and hammocks for guests. One idea per carousel.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://solarpunkestates.org/dream-boat/">
+<meta property="og:image" content="https://solarpunkestates.org/dream-boat/img/intro.jpg">
+<meta name="theme-color" content="#eef6ff">
+<link rel="icon" type="image/png" href="/images/opt/logo-mark.png?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<link rel="stylesheet" href="/planning-permission/site.css">
+<style>
+/* Dream Boat subpage: one auto-playing carousel per row. Site nav and footer come from /planning-permission/site.css.
+   Slides are 4:5, sized in cqw, each with a low-poly SVG motif drawn from MOTIFS below.
+   Slide text and colours come from carousels.json. Single bright look, by design. */
+:root{
+  color-scheme:light;
+  --paper:#eef6ff; --ink:#0a1b33; --ink-soft:#4a5a54; --line:rgba(20,36,31,.14);
+  --sun:#ffc21a; --leaf:#075eb8;
+  --font:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --slide-font:"Archivo","Helvetica Neue",Arial,system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.5}
+button,a{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding-block:16px 48px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+.small{font-size:13px;color:var(--ink-soft)}
+
+/* dream boat */
+.dh{display:grid;grid-template-columns:1fr;gap:18px;align-items:end;margin-bottom:28px}
+.dh img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:center 40%;border-radius:8px;display:block;background:#e8efe6}
+.dh h1{font-size:clamp(2.4rem,7vw,4.4rem);font-weight:700;line-height:1;letter-spacing:-.02em;margin:0}
+.dh h1 span{color:#0a7cff}
+.eyebrow{display:inline-block;font-size:.78rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#075eb8;margin-bottom:10px}
+.dh p{margin:10px 0 0;font-size:18px;color:var(--ink-soft);max-width:44ch}
+@media (min-width:860px){.dh{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:36px}}
+.ctrl{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:16px}
+.pill{border:2px solid var(--ink);background:none;border-radius:999px;padding:7px 14px;font-weight:800;cursor:pointer;font-size:14px}
+.pill[aria-pressed="true"]{background:var(--ink);color:#fff}
+.toggle{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--ink-soft);cursor:pointer}
+.toggle input{width:18px;height:18px;accent-color:var(--ink)}
+
+.row{margin-top:34px}
+.rhead{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:5px solid var(--c);padding-top:10px;margin-bottom:12px}
+.rhead h2{font-weight:700;letter-spacing:-.01em;font-size:clamp(22px,4vw,32px);line-height:1;margin:0}
+.rhead p{margin:4px 0 0;color:var(--ink-soft);font-size:15px}
+.rnav{display:flex;align-items:center;gap:8px}
+.rnav .n{font-weight:800;font-variant-numeric:tabular-nums;font-size:14px;min-width:52px;text-align:right}
+.arrow{width:40px;height:40px;border-radius:50%;border:2px solid var(--ink);background:none;cursor:pointer;font-size:19px;line-height:1;display:grid;place-items:center;font-weight:800}
+.track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:none;overscroll-behavior-x:contain}
+.track::-webkit-scrollbar{display:none}
+.cell{flex:none;scroll-snap-align:start;width:min(80vw,380px);display:flex;flex-direction:column;gap:8px}
+.note{font-size:13.5px;line-height:1.45;background:#fff8dc;border-left:4px solid var(--sun);padding:9px 11px;color:#4d3f0c}
+.note b{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em}
+.prog{height:3px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:6px}
+.prog i{display:block;height:100%;width:0;background:var(--c)}
+.foot{margin-top:44px;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:13px;color:var(--ink-soft)}
+.err{background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px}
+
+/* slide: everything in cqw so it exports at 1080x1350 */
+.slide{font-family:var(--slide-font);position:relative;width:100%;aspect-ratio:4/5;container-type:inline-size;overflow:hidden;border-radius:1.6cqw;background:var(--bg);color:var(--ink2);
+  --k:var(--ink2)}
+.s-in{position:absolute;inset:0;padding:7cqw 7cqw 6cqw;display:flex;flex-direction:column}
+.s-topic{font-weight:700;font-size:3.1cqw;display:flex;align-items:center;gap:2cqw;position:relative;z-index:1}
+.s-topic::before{content:"";width:5cqw;height:1.1cqw;background:var(--c)}
+.s-art{width:56cqw;margin:3cqw 0 0 auto;flex:none}
+.s-art svg{display:block;width:100%;height:auto;overflow:visible}
+.s-body{flex:1;display:flex;flex-direction:column;justify-content:flex-end;gap:3.2cqw;padding-bottom:4cqw}
+.s-kick{font-weight:800;font-size:3.1cqw;text-transform:uppercase;letter-spacing:.08em;color:var(--c)}
+.s-body h3{font-stretch:118%;font-weight:900;font-size:8.6cqw;line-height:.98;letter-spacing:-.015em;margin:0;text-wrap:balance}
+.s-body p{margin:0;font-size:4.3cqw;line-height:1.36;font-weight:500;max-width:32ch}
+.s-num{display:flex;align-items:baseline;gap:2cqw;flex-wrap:wrap;color:var(--c)}
+.s-num .v{font-stretch:125%;font-weight:900;font-size:22cqw;line-height:.85;letter-spacing:-.03em}
+.s-num .u{font-stretch:115%;font-weight:800;font-size:6.4cqw}
+.s-num-l{font-weight:700;font-size:3.8cqw;line-height:1.3;max-width:32ch}
+.s-foot{display:flex;justify-content:space-between;align-items:center;font-size:2.9cqw;font-weight:600;padding-top:3cqw;border-top:.3cqw solid currentColor}
+.s-foot .r{display:flex;align-items:center;gap:2.6cqw;font-weight:800;font-variant-numeric:tabular-nums}
+.stat .s-art,.flow .s-art{position:absolute;top:12cqw;right:6cqw;width:36cqw;margin:0}
+.caution{background:var(--ink2);color:var(--bg);--k:var(--bg)}
+.caution .s-kick{color:var(--sun)}
+.s-flow{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.s-flow li{font-stretch:112%;font-weight:800;font-size:5cqw;line-height:1.15;padding:1.4cqw 0;border-bottom:.3cqw solid color-mix(in srgb,var(--ink2) 20%,transparent);display:flex;gap:3cqw;align-items:baseline}
+.s-flow li span{color:var(--c);font-size:3.8cqw;min-width:5cqw}
+.cover{background:#222 center/cover no-repeat}
+.cover .s-in{justify-content:flex-end;color:#fff;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.72) 82%)}
+.cover .s-topic::before{background:var(--sun)}
+.cover h3{font-stretch:125%;font-weight:900;font-size:9.2cqw;line-height:.95;letter-spacing:-.015em;margin:3cqw 0 2cqw;text-transform:uppercase;text-wrap:balance}
+.cover p{margin:0 0 5cqw;font-size:4.8cqw;font-weight:700;color:var(--sun)}
+.cover .s-foot{border-top-color:rgba(255,255,255,.6)}
+
+/* low-poly shades */
+.sa{fill:var(--c)}
+.sl{fill:color-mix(in srgb,var(--c) 55%,#fff)}
+.sd{fill:color-mix(in srgb,var(--c) 62%,#000)}
+.sk{fill:var(--k)}
+.sy{fill:var(--sun)}
+.sw{fill:#fff;opacity:.85}
+.sg{fill:var(--c);opacity:.13}
+.sg2{fill:var(--c);opacity:.22}
+.caution .sg{fill:#fff;opacity:.07}.caution .sg2{fill:#fff;opacity:.12}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Main"><div class="nav-inner">
+  <a class="brand" href="/"><img src="/images/opt/logo-mark.png?v=2" alt=""><span>Solarpunk <b>Estates</b></span></a>
+  <div class="sub"><a href="/#projects">Projects</a><a href="/dream-boat/" aria-current="page">Dream Boat</a></div>
+</div></nav>
+
+<main class="wrap" id="app"><p>Loading…</p></main>
+
+<footer class="sitefoot"><div class="foot-inner"><a href="/">Solarpunk Estates</a> · From soil to sunlight 🌻</div></footer>
+
+<script>
+/* ---------- low-poly motifs: "shade:x,y x,y ...;" in a 120x100 box. shades a l d k y w ---------- */
+const P=(...rows)=>rows.join(";");
+const hammock=(x0,x1,y,sag,sh="al",n=8)=>{let out=[];const pt=t=>[x0+(x1-x0)*t,y+sag*Math.sin(Math.PI*t)];
+  for(let i=0;i<n;i++){const[a,b]=[pt(i/n),pt((i+1)/n)];const th=4.5;
+    out.push(`${sh[i%2]}:${a[0]},${a[1]} ${b[0]},${b[1]} ${b[0]},${b[1]+th} ${a[0]},${a[1]+th}`)}
+  return out.join(";")};
+const fan=(cx,cy,r,n,sh,rot=0,jit=0)=>{let o=[];for(let i=0;i<n;i++){const a0=rot+i*2*Math.PI/n,a1=rot+(i+1)*2*Math.PI/n;
+  const r0=r*(1+jit*Math.sin(i*2.3)),r1=r*(1+jit*Math.sin((i+1)*2.3));
+  o.push(`${sh[i%sh.length]}:${cx},${cy} ${(cx+r0*Math.cos(a0)).toFixed(1)},${(cy+r0*Math.sin(a0)).toFixed(1)} ${(cx+r1*Math.cos(a1)).toFixed(1)},${(cy+r1*Math.sin(a1)).toFixed(1)}`)}return o.join(";")};
+const ring=()=>{let o=[];for(let i=0;i<5;i++){const s=i*72-80,e=s+52,R=40,r=27,cx=60,cy=50,rad=d=>d*Math.PI/180,p=(rr,d)=>`${(cx+rr*Math.cos(rad(d))).toFixed(1)},${(cy+rr*Math.sin(rad(d))).toFixed(1)}`;
+  o.push(`${"ald"[i%3]}:${p(R,s)} ${p(R,e)} ${p(r,e)} ${p(r,s)}`);
+  o.push(`y:${p(R+5,e)} ${p((R+r)/2,e+15)} ${p(r-5,e)}`)}return o.join(";")+";"+fan(60,50,14,6,"wy",0.5)};
+
+const MOTIFS={
+ stove:P("k:54,4 66,4 66,36 54,36","d:24,34 96,34 96,40 24,40","a:28,40 92,40 60,54","d:28,40 60,54 28,90","l:92,40 92,90 60,54","a:28,90 60,54 92,90",
+   "k:42,58 78,58 78,82 42,82","y:46,82 56,62 62,82","y:56,82 66,66 74,82","sw:58,82 62,72 66,82","k:32,90 40,90 40,97 32,97","k:80,90 88,90 88,97 80,97"),
+ jacket:P("l:12,44 68,44 68,96 12,96","a:18,50 62,50 40,62","d:18,50 40,62 18,90","l:62,50 62,90 40,62","a:18,90 40,62 62,90","y:30,88 40,68 50,88",
+   "k:62,46 84,26 88,30 66,50","k:84,64 66,82 64,78 82,60","d:84,14 110,14 97,24","a:84,14 97,24 84,72","l:110,14 110,72 97,24","a:84,72 97,24 110,72","y:90,10 97,2 104,10"),
+ drop:P("l:60,6 45,40 60,50","a:60,6 60,50 75,40","l:45,40 30,62 60,50","d:75,40 60,50 90,62","a:30,62 60,50 45,86","d:90,62 60,50 75,86","d:45,86 60,50 75,86","d:45,86 75,86 60,94","w:44,50 38,62 45,64"),
+ battery:P("k:22,28 96,28 96,82 22,82","k:96,44 104,44 104,66 96,66","a:27,33 47,33 27,77","l:47,33 47,77 27,77","a:51,33 71,33 51,77","l:71,33 71,77 51,77","w:75,33 91,33 91,77 75,77","y:62,12 54,26 60,26 56,38 68,22 62,22 66,12"),
+ radiator:P(...[0,1,2,3,4,5].flatMap(i=>{const x=18+i*15;return[`a:${x},26 ${x+11},26 ${x},80`,`l:${x+11},26 ${x+11},80 ${x},80`]}),"k:14,80 106,80 106,85 14,85","k:20,85 24,85 24,94 20,94","k:96,85 100,85 100,94 96,94",
+   "y:26,18 32,6 38,18","y:56,18 62,6 68,18","y:86,18 92,6 98,18"),
+ shower:P("k:18,8 23,8 23,44 18,44","k:18,8 70,8 70,13 18,13","k:64,13 70,13 70,18 64,18","d:52,18 82,18 90,30 44,30","a:44,30 90,30 67,35",
+   ...[[50,44],[64,46],[78,44],[56,62],[72,62],[62,80],[48,80],[80,80]].map(([x,y],i)=>`${i%2?"a":"l"}:${x},${y} ${x+3},${y+6} ${x},${y+12} ${x-3},${y+6}`)),
+ warning:P("y:60,6 110,94 60,72","l:60,6 60,72 10,94","a:10,94 60,72 110,94","k:55,30 65,30 63,60 57,60","k:55,66 65,66 65,76 55,76"),
+ loop:ring(),
+ digester:P("k:58,4 62,4 62,26 58,26","y:52,8 60,-6 68,8","d:18,60 102,60 102,90 18,90","a:18,60 40,32 60,60","l:40,32 60,24 60,60","a:60,24 80,32 60,60","d:80,32 102,60 60,60",
+   "k:8,90 112,90 112,95 8,95","w:38,72 42,67 46,72 42,77","w:62,78 65,74 68,78 65,82","w:78,68 81,64 84,68 81,72"),
+ microbe:P(fan(60,50,38,9,"ald",0.2,0.12),"d:50,44 60,34 72,46 62,60","w:40,30 44,26 48,30 44,34","w:76,66 80,62 84,66 80,70","w:36,64 39,60 42,64 39,68",
+   ...[0,1,2,3,4,5,6].map(i=>{const a=i*0.9+0.4,x=60+44*Math.cos(a),y=50+44*Math.sin(a);return `y:${x.toFixed(1)},${y.toFixed(1)} ${(x+4).toFixed(1)},${(y+4).toFixed(1)} ${(x-3).toFixed(1)},${(y+5).toFixed(1)}`})),
+ toilet:P("d:64,10 94,10 79,28","a:64,10 79,28 64,44","l:94,10 94,44 79,28","a:64,44 79,28 94,44","k:16,42 96,42 96,47 16,47","a:20,47 92,47 84,64 28,64","l:28,64 84,64 70,80 42,80","d:44,80 68,80 72,94 40,94",
+   "l:34,8 26,22 34,28 42,22","sw:30,16 27,22 31,24"),
+ thermo:P("k:50,6 70,6 70,70 50,70","w:54,10 66,10 66,66 54,66","a:55,34 65,34 65,70 55,70",fan(60,80,15,8,"ald",0.2),"k:72,18 82,18 82,21 72,21","k:72,30 80,30 80,33 72,33","k:72,42 82,42 82,45 72,45","k:72,54 80,54 80,57 72,57",
+   "y:22,40 28,30 34,40","y:22,58 28,48 34,58","y:90,58 96,48 102,58"),
+ flame:P("sg2:36,72 60,8 84,72","k:16,80 104,80 104,86 16,86","d:42,72 78,72 74,80 46,80","y:50,72 60,48 70,72","a:55,72 60,58 65,72"),
+ sludge:P("k:28,18 92,18 92,27 28,27","d:32,27 88,27 60,50","l:32,27 60,50 28,92","l:88,27 92,92 60,50","a:28,64 92,64 94,94 26,94","d:28,64 60,74 92,64","y:40,38 47,33 82,82 75,88","y:73,33 80,38 47,88 40,82"),
+ gas:P("k:55,4 65,4 65,16 55,16","l:38,30 60,16 82,30","a:38,30 60,30 38,92","l:60,30 82,30 82,92","d:38,92 60,30 82,92","sw:44,40 48,40 48,80 44,80",
+   fan(98,30,11,8,"y"),"k:95,25 101,25 100,32 96,32","k:96,34 100,34 100,37 96,37","y:110,14 116,8 114,18","y:84,14 78,8 80,18"),
+ beds:P("k:10,12 18,12 18,16 10,16","k:102,12 110,12 110,16 102,16",hammock(14,106,16,24,"al"),"l:14,64 106,64 106,72 14,72","d:14,72 106,72 106,86 14,86","a:14,72 60,86 14,86","w:20,57 38,57 38,64 20,64","k:16,86 22,86 22,95 16,95","k:98,86 104,86 104,95 98,95"),
+ boat:P("d:6,50 24,32 60,50","a:24,32 102,32 60,50","l:102,32 116,50 60,50","a:6,50 60,50 24,68","d:24,68 60,50 102,68","l:102,68 60,50 116,50","y:28,50 44,45 60,50 44,55","y:62,50 78,45 94,50 78,55",
+   "k:4,86 24,80 24,92","k:116,86 96,80 96,92","k:24,85 96,85 96,87 24,87"),
+ hook:P("k:6,12 114,12 114,22 6,22","d:44,22 76,22 76,32 44,32","y:48,25 52,25 52,29 48,29","y:68,25 72,25 72,29 68,29","a:57,32 63,32 63,62 57,62",
+   "a:57,60 63,60 68,74 60,84 48,80 44,66 51,66 53,75 60,77 63,72","l:63,60 68,74 60,84","k:30,40 34,40 34,96 30,96","sw:31,45 33,45 33,90 31,90"),
+ force:P("k:58,50 12,16 16,12 62,46","k:58,46 104,12 108,16 62,50","y:4,4 22,8 8,22","y:116,4 98,8 112,22","d:40,50 80,50 60,60","a:40,50 60,60 34,86","l:80,50 86,86 60,60","a:34,86 60,60 86,86","y:54,90 66,90 60,99"),
+ bunks:P("k:8,6 112,6 112,12 8,12","k:8,12 13,12 13,96 8,96","k:107,12 112,12 112,96 107,96",hammock(13,107,18,14,"dd"),hammock(13,107,52,18,"al"),"y:30,10 38,8 92,42 84,44","y:84,8 92,10 38,44 30,42"),
+ door:P("k:30,8 80,8 80,94 30,94","a:35,13 75,13 55,50","l:75,13 75,94 55,50","d:35,13 55,50 35,94","a:35,94 55,50 75,94","y:66,52 71,52 71,57 66,57","y:84,48 100,48 100,40 116,53 100,66 100,58 84,58"),
+ clock:P(fan(60,52,40,12,"al",0),fan(60,52,30,12,"w",0),"k:58,52 62,52 62,26 58,26","k:60,50 60,54 80,62 82,58","y:54,46 66,46 66,58 54,58",
+   "d:50,4 70,4 66,12 54,12")
+};
+const BACK=fan(60,50,56,6,["sg","sg2"],Math.PI/6);
+function art(name){const m=MOTIFS[name];if(!m)return"";
+  const poly=s=>s.split(";").filter(Boolean).map(r=>{const i=r.indexOf(":");const sh=r.slice(0,i),pts=r.slice(i+1);
+    const cls=sh.length>1?sh:"s"+sh;return `<polygon class="${cls}" points="${pts}"/>`}).join("");
+  return `<div class="s-art" aria-hidden="true"><svg viewBox="0 0 120 100">${poly(BACK)}${poly(m)}</svg></div>`}
+
+/* ---------- data + slides ---------- */
+const app=document.getElementById("app");
+let DATA=null,review=false,auto=!matchMedia("(prefers-reduced-motion:reduce)").matches,timers=[];
+try{review=localStorage.getItem("se-review")==="1";const a=localStorage.getItem("se-auto");if(a!==null)auto=a==="1"}catch(e){}
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const pad=n=>String(n).padStart(2,"0");
+const vars=c=>`--c:${c.color};--bg:${c.bg};--ink2:${c.ink}`;
+const BRAND="Solarpunk Estates";
+
+function slideHTML(c,sl,i,n){
+  const t=sl.type||"point";
+  const foot=`<div class="s-foot"><span>${BRAND} · Dream Boat</span><span class="r"><span>${pad(i+1)} / ${pad(n)}</span>${i<n-1?"<span>Swipe →</span>":""}</span></div>`;
+  if(t==="cover")return `<div class="slide cover" style="${vars(c)};background-image:url('${esc(sl.image)}')"><div class="s-in">
+      <div class="s-topic">${BRAND}</div><h3>${esc(sl.title)}</h3>${sl.body?`<p>${esc(sl.body)}</p>`:""}${foot}</div></div>`;
+  const kick=t==="caution"?"Watch out":(t==="flow"?"In one line":"");
+  let mid=`${kick?`<div class="s-kick">${kick}</div>`:""}<h3>${esc(sl.title)}</h3>`;
+  if(t==="stat"&&sl.stat)mid+=`<div class="s-num"><span class="v">${esc(sl.stat.value)}</span>${sl.stat.unit?`<span class="u">${esc(sl.stat.unit)}</span>`:""}</div><div class="s-num-l">${esc(sl.stat.label)}</div>`;
+  if(t==="flow"&&sl.flow)mid+=`<ol class="s-flow">${sl.flow.map((f,k)=>`<li><span>${k+1}</span>${esc(f)}</li>`).join("")}</ol>`;
+  if(sl.body&&t!=="flow")mid+=`<p>${esc(sl.body)}</p>`;
+  return `<div class="slide ${t}" style="${vars(c)}"><div class="s-in"><div class="s-topic">${esc(c.title)}</div>${art(sl.art)}<div class="s-body">${mid}</div>${foot}</div></div>`;
+}
+
+const footer=()=>`<div class="foot"><span>${esc(DATA.site.credit)}</span><span>Drafts for discussion and fact-checking, not for construction.</span></div>`;
+
+function boat(){
+  const s=DATA.site;
+  app.innerHTML=`  <header class="dh">${s.intro_image?`<img src="${esc(s.intro_image)}" alt="Cutaway illustration of a canal boat with a wood stove and hot-water tank, a biodigester under the floor, and hammocks">`:""}
+    <div><span class="eyebrow">Project · Canal boat</span><h1>Dream <span>Boat</span></h1><p>${esc(s.tagline)}</p>
+    <div class="ctrl"><button class="pill" id="auto" aria-pressed="${auto}">${auto?"❚❚ Pause slides":"▶ Play slides"}</button>
+      <label class="toggle"><input type="checkbox" id="rev" ${review?"checked":""}>Fact-check notes</label></div>
+    <p class="small" style="font-size:13px">Version ${esc(s.version)} · ${esc(s.status)}</p></div></header>
+  ${DATA.carousels.map(c=>`<section class="row" style="${vars(c)}" id="row-${esc(c.id)}" aria-label="${esc(c.title)}">
+    <div class="rhead"><div><h2>${esc(c.title)}</h2><p>${esc(c.short)}</p></div>
+      <div class="rnav"><span class="n" aria-live="off">01 / ${pad(c.slides.length)}</span>
+      <button class="arrow" data-d="-1" aria-label="Previous slide">‹</button><button class="arrow" data-d="1" aria-label="Next slide">›</button></div></div>
+    <div class="track" tabindex="0">${c.slides.map((sl,i)=>`<div class="cell">${slideHTML(c,sl,i,c.slides.length)}
+      ${sl.verify?`<div class="note" ${review?"":"hidden"}><b>To verify</b>${esc(sl.verify)}</div>`:""}</div>`).join("")}</div>
+    <div class="prog"><i></i></div></section>`).join("")}
+  ${footer()}`;
+  
+  document.getElementById("rev").onchange=e=>{review=e.target.checked;try{localStorage.setItem("se-review",review?"1":"0")}catch(x){}
+    document.querySelectorAll(".note").forEach(el=>el.hidden=!review)};
+  const ab=document.getElementById("auto");
+  ab.onclick=()=>{auto=!auto;ab.setAttribute("aria-pressed",auto);ab.textContent=auto?"❚❚ Pause slides":"▶ Play slides";try{localStorage.setItem("se-auto",auto?"1":"0")}catch(x){}};
+  const smooth=!matchMedia("(prefers-reduced-motion:reduce)").matches;
+  document.querySelectorAll(".row").forEach((row,ri)=>{
+    const track=row.querySelector(".track"),cells=[...track.children],n=cells.length,num=row.querySelector(".n"),bar=row.querySelector(".prog i");
+    let cur=0,held=0,visible=false,t0=performance.now()+ri*1400;
+    const go=k=>{k=(k+n)%n;track.scrollTo({left:cells[k].offsetLeft-track.offsetLeft,behavior:smooth?"smooth":"auto"})};
+    const upd=()=>{let best=0,bd=1e9;cells.forEach((el,i)=>{const d=Math.abs(el.offsetLeft-track.offsetLeft-track.scrollLeft);if(d<bd){bd=d;best=i}});
+      if(best!==cur){cur=best;t0=performance.now()}num.textContent=`${pad(cur+1)} / ${pad(n)}`};
+    track.addEventListener("scroll",()=>requestAnimationFrame(upd),{passive:true});
+    const hold=()=>{held=performance.now()+7000;t0=held};
+    ["pointerdown","wheel","touchstart","keydown"].forEach(ev=>track.addEventListener(ev,hold,{passive:true}));
+    track.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();go(cur+1)}if(e.key==="ArrowLeft"){e.preventDefault();go(cur-1)}});
+    row.querySelectorAll(".arrow").forEach(b=>b.onclick=()=>{hold();go(cur+ +b.dataset.d)});
+    let hover=false;row.addEventListener("mouseenter",()=>hover=true);row.addEventListener("mouseleave",()=>hover=false);
+    new IntersectionObserver(es=>es.forEach(e=>visible=e.isIntersecting),{threshold:.35}).observe(track);
+    const DWELL=4200;
+    const tick=now=>{if(!row.isConnected)return;
+      const paused=!auto||hover||!visible||document.hidden||now<held||row.contains(document.activeElement);
+      if(paused){t0=now-(bar._p||0)*DWELL}else{const p=Math.min(1,(now-t0)/DWELL);bar._p=p;bar.style.width=(p*100)+"%";if(p>=1){t0=now;bar._p=0;go(cur+1)}}
+      requestAnimationFrame(tick)};
+    requestAnimationFrame(tick);
+  });
+}
+
+fetch("/dream-boat/carousels.json").then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{DATA=d;boat()})
+  .catch(e=>{app.innerHTML=`<div class="err"><b>The slides didn't load.</b><br>This page reads them from /dream-boat/carousels.json. (${esc(e.message)})</div>`});
+</script>
+</body>
+</html>

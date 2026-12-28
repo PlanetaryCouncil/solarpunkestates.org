@@ -1,0 +1,257 @@
+{
+  "site": {
+    "title": "Dream Boat",
+    "tagline": "Three ideas for a warmer, cleaner, more sociable canal boat. One idea per carousel, one point per slide.",
+    "version": "0.3",
+    "status": "draft",
+    "credit": "Envisioned with the help of the imagination",
+    "editing_notes": "All text lives in this file. Add, remove or reorder slides freely. Carousel colours: color (accent), bg (slide background), ink (text). Slide types: cover, point, stat, flow, caution. Optional fields: body, stat {value, unit, label}, flow [steps], verify (fact-check note shown only in review mode), image. Carousels are deliberately unnumbered until their order is decided. Each non-cover slide has an \"art\" key naming a low-poly SVG motif drawn in index.html (MOTIFS).",
+    "intro_image": "img/intro.jpg"
+  },
+  "carousels": [
+    {
+      "id": "stove",
+      "title": "Stove + water thermal mass",
+      "short": "One fire cooks, heats the cabin and stores hot water for hours.",
+      "color": "#E4521B",
+      "slides": [
+        {
+          "type": "cover",
+          "image": "img/cover-stove.jpg",
+          "title": "Stove + water thermal mass",
+          "body": "One fire, three jobs."
+        },
+        {
+          "type": "point",
+          "title": "One fire, three jobs",
+          "body": "The wood stove cooks dinner, warms the cabin and heats a tank of water, all from the same logs.",
+          "art": "stove"
+        },
+        {
+          "type": "point",
+          "title": "A jacket of water",
+          "body": "A water jacket wrapped around the firebox heats up as the fire burns. Hot water rises on its own into the tank, so no pump is needed.",
+          "verify": "Gravity (thermosiphon) circulation needs the tank above the boiler and short, well-sloped pipes. Check the layout on a low-headroom boat.",
+          "art": "jacket"
+        },
+        {
+          "type": "stat",
+          "title": "Why water?",
+          "stat": {
+            "value": "4×",
+            "unit": "",
+            "label": "the heat per kilo that concrete or stone holds"
+          },
+          "body": "Water is the cheapest, safest heat store there is.",
+          "verify": "Specific heat: water about 4.18 kJ/kg·K, concrete about 0.9 kJ/kg·K.",
+          "art": "drop"
+        },
+        {
+          "type": "stat",
+          "title": "A 150-litre heat battery",
+          "stat": {
+            "value": "≈7",
+            "unit": "kWh",
+            "label": "stored when 150 L warms from 20 °C to 60 °C"
+          },
+          "body": "That's about seven hours of a 1 kW heater, banked from one evening's fire.",
+          "verify": "150 kg × 4.18 kJ/kg·K × 40 K = 25,080 kJ ≈ 7.0 kWh. Real usable heat is lower after tank losses.",
+          "art": "battery"
+        },
+        {
+          "type": "point",
+          "title": "Warmth after the fire dies",
+          "body": "The tank gives its heat back slowly through a radiator, so the cabin stays warm long after the last log burns down.",
+          "verify": "How long it lasts depends on insulation and cabin heat loss. Needs a measurement.",
+          "art": "radiator"
+        },
+        {
+          "type": "point",
+          "title": "Shower on last night's fire",
+          "body": "The shower draws hot water straight from the tank. A thermostatic mixing valve keeps it from scalding.",
+          "verify": "Store temperatures can top 60 °C, so a mixing valve is needed against scalding.",
+          "art": "shower"
+        },
+        {
+          "type": "caution",
+          "title": "Never seal it",
+          "body": "A stove water loop must always have an open vent and a heat-dump radiator. Sealed, it can boil and burst. Fit CO and smoke alarms too.",
+          "verify": "Check against solid-fuel back-boiler guidance and current Boat Safety Scheme requirements.",
+          "art": "warning"
+        },
+        {
+          "type": "flow",
+          "title": "The loop",
+          "flow": [
+            "Logs",
+            "Fire",
+            "Water jacket",
+            "Tank",
+            "Cabin + shower"
+          ],
+          "body": "Stove → hot water → stored warmth.",
+          "art": "loop"
+        }
+      ],
+      "bg": "#FFE9D9",
+      "ink": "#3A1406"
+    },
+    {
+      "id": "biodigester",
+      "title": "Toilet biodigester",
+      "short": "Toilet waste and food scraps become cooking gas in a sealed tank.",
+      "color": "#4E9A26",
+      "slides": [
+        {
+          "type": "cover",
+          "image": "img/cover-biodigester.jpg",
+          "title": "Toilet biodigester",
+          "body": "Poo → biodigester → biogas."
+        },
+        {
+          "type": "point",
+          "title": "Waste in, gas out",
+          "body": "Toilet waste and kitchen scraps go into a sealed tank. Microbes break them down and give off gas you can cook with.",
+          "art": "digester"
+        },
+        {
+          "type": "point",
+          "title": "Microbes that hate air",
+          "body": "With no oxygen, the microbes make biogas: mostly methane, which burns, plus carbon dioxide.",
+          "verify": "Typical biogas is about 50–70% methane and 30–50% CO2, with traces of hydrogen sulphide.",
+          "art": "microbe"
+        },
+        {
+          "type": "point",
+          "title": "Use less flush water",
+          "body": "A normal flush would flood a small digester. Use a low-flush or vacuum toilet, so mostly waste goes in, not water.",
+          "verify": "Check flush volumes of marine vacuum toilets against the digester's size and how long the waste needs to stay in the tank.",
+          "art": "toilet"
+        },
+        {
+          "type": "point",
+          "title": "Keep the microbes warm",
+          "body": "The microbes work best at about body temperature. Put the tank next to the stove's hot-water store to keep it warm.",
+          "verify": "Mesophilic range about 30–40 °C. Gas output drops sharply when cold.",
+          "art": "thermo"
+        },
+        {
+          "type": "caution",
+          "title": "Expect some gas, not lots",
+          "body": "Toilet waste on its own makes only a little gas. Food scraps make most of it. Plan for help with cooking, not a full gas supply.",
+          "verify": "Get published yields per person per day for human waste and per kg of food waste, and compare with hob consumption.",
+          "art": "flame"
+        },
+        {
+          "type": "caution",
+          "title": "What comes out isn't clean",
+          "body": "The leftover sludge can still carry germs. Treat it further or pump it out. Never put it on food plants or into the canal.",
+          "verify": "Germ reduction in mesophilic digestion is partial. Check the treatment needed before it can be reused.",
+          "art": "sludge"
+        },
+        {
+          "type": "caution",
+          "title": "Gas safety and the rules",
+          "body": "Methane burns and hydrogen sulphide is toxic, so the gas needs a sealed, vented store and gas alarms. Check that boat safety rules allow it at all.",
+          "verify": "Unknown whether the UK Boat Safety Scheme or Canal & River Trust permit on-board biogas storage. Ask them directly.",
+          "art": "gas"
+        },
+        {
+          "type": "flow",
+          "title": "The loop",
+          "flow": [
+            "Toilet + scraps",
+            "Sealed tank",
+            "Microbes",
+            "Biogas",
+            "Hob"
+          ],
+          "body": "Poo → biodigester → biogas.",
+          "art": "loop"
+        }
+      ],
+      "bg": "#E7F4D6",
+      "ink": "#16310C"
+    },
+    {
+      "id": "hammocks",
+      "title": "Hammocks for occasional guests",
+      "short": "Beds for a few every night, room for many on party nights.",
+      "color": "#D63278",
+      "slides": [
+        {
+          "type": "cover",
+          "image": "img/cover-hammocks.jpg",
+          "title": "Hammocks for guests",
+          "body": "Sleepover mode."
+        },
+        {
+          "type": "point",
+          "title": "Beds for a few, room for many",
+          "body": "Proper beds for four to six people every night. On party nights, hammocks make room for more, and they pack into one drawer afterwards.",
+          "art": "beds"
+        },
+        {
+          "type": "point",
+          "title": "Hang them lengthwise",
+          "body": "A narrowboat is only about two metres wide inside, and a comfy hammock needs more length than that. Hang them along the boat, not across it.",
+          "verify": "Narrowboat internal width about 1.8–2.0 m. Typical gathered-end hammock hang distance is about 3–4.5 m. Spreader-bar hammocks need less length but are less stable.",
+          "art": "boat"
+        },
+        {
+          "type": "point",
+          "title": "Fix into the steel",
+          "body": "Weld or bolt the fixing points to the hull's steel frames or a ceiling rail. Never screw them into wood panelling.",
+          "art": "hook"
+        },
+        {
+          "type": "stat",
+          "title": "Bigger forces than you think",
+          "stat": {
+            "value": "1×",
+            "unit": "body weight",
+            "label": "pull on each end at a 30° hang angle"
+          },
+          "body": "Hang it flatter and the pull grows fast. Rate every fixing for several times that.",
+          "verify": "Tension per end = W / (2 sin θ). At θ = 30° that equals W. At 15° it is about 1.9 W.",
+          "art": "force"
+        },
+        {
+          "type": "caution",
+          "title": "One level, not bunks",
+          "body": "Most narrowboats have under two metres of headroom, so there's no space to stack hammocks. Stacking only works in a tall widebeam.",
+          "verify": "Check the actual headroom. Typical narrowboat cabin headroom is about 1.85–1.95 m.",
+          "art": "bunks"
+        },
+        {
+          "type": "caution",
+          "title": "Keep the way out clear",
+          "body": "Never hang a hammock across a door or the central walkway. Everyone needs a clear route to both exits and working smoke alarms.",
+          "verify": "How many people can safely sleep aboard depends on escape routes and fire-safety rules.",
+          "art": "door"
+        },
+        {
+          "type": "point",
+          "title": "Two minutes to rig",
+          "body": "Hammocks, straps and blankets live in one drawer. Clip them in for the night and stow them by breakfast.",
+          "art": "clock"
+        },
+        {
+          "type": "flow",
+          "title": "Sleepover mode",
+          "flow": [
+            "Drawer",
+            "Clip in",
+            "Sleep",
+            "Unclip",
+            "Drawer"
+          ],
+          "body": "Up to about 12 guests, then back to a home.",
+          "art": "loop"
+        }
+      ],
+      "bg": "#FFE3EF",
+      "ink": "#3B0B24"
+    }
+  ]
+}
