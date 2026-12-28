@@ -58,7 +58,9 @@ button,a{font:inherit;color:inherit}
 .rnav{display:flex;align-items:center;gap:8px}
 .rnav .n{font-weight:800;font-variant-numeric:tabular-nums;font-size:14px;min-width:52px;text-align:right}
 .arrow{width:40px;height:40px;border-radius:50%;border:2px solid var(--ink);background:none;cursor:pointer;font-size:19px;line-height:1;display:grid;place-items:center;font-weight:800}
-.track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:none;overscroll-behavior-x:contain}
+.track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x pan-y;-webkit-overflow-scrolling:touch;cursor:grab}
+.track.drag{cursor:grabbing;scroll-snap-type:none;user-select:none}
+.track.drag *{pointer-events:none}
 .track::-webkit-scrollbar{display:none}
 .cell{flex:none;scroll-snap-align:start;width:min(80vw,380px);display:flex;flex-direction:column;gap:8px}
 .save{align-self:flex-start;font-weight:700;font-size:14px;color:var(--ink);text-decoration:none;border:2px solid var(--ink);border-radius:999px;padding:5px 12px;min-height:36px;display:inline-flex;align-items:center}
@@ -67,8 +69,6 @@ button,a{font:inherit;color:inherit}
 .rnav{flex-wrap:wrap}
 .note{font-size:13.5px;line-height:1.45;background:#fff8dc;border-left:4px solid var(--sun);padding:9px 11px;color:#4d3f0c}
 .note b{display:block;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em}
-.prog{height:3px;background:var(--line);border-radius:3px;overflow:hidden;margin-top:6px}
-.prog i{display:block;height:100%;width:0;background:var(--c)}
 .foot{margin-top:44px;font-size:14px!important;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:13px;color:var(--ink-soft)}
 .err{background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px}
 
@@ -173,6 +173,9 @@ const MOTIFS={
  force:P("k:58,50 12,16 16,12 62,46","k:58,46 104,12 108,16 62,50","y:4,4 22,8 8,22","y:116,4 98,8 112,22","d:40,50 80,50 60,60","a:40,50 60,60 34,86","l:80,50 86,86 60,60","a:34,86 60,60 86,86","y:54,90 66,90 60,99"),
  bunks:P("k:8,6 112,6 112,12 8,12","k:8,12 13,12 13,96 8,96","k:107,12 112,12 112,96 107,96",hammock(13,107,18,14,"dd"),hammock(13,107,52,18,"al"),"y:30,10 38,8 92,42 84,44","y:84,8 92,10 38,44 30,42"),
  door:P("k:30,8 80,8 80,94 30,94","a:35,13 75,13 55,50","l:75,13 75,94 55,50","d:35,13 55,50 35,94","a:35,94 55,50 75,94","y:66,52 71,52 71,57 66,57","y:84,48 100,48 100,40 116,53 100,66 100,58 84,58"),
+ weight:P("k:0,60 120,60 120,62 0,62","d:8,48 112,48 100,80 20,80","l:8,48 60,48 20,80","a:46,50 74,50 74,72 46,72","l:46,50 74,50 60,60","y:52,22 68,22 60,38","y:56,10 64,10 64,22 56,22"),
+ vent:P("k:16,14 66,14 66,86 16,86","l:21,19 61,19 21,81","a:61,19 61,81 21,81","sw:26,34 56,34 56,37 26,37","sw:26,50 56,50 56,53 26,53","sw:26,66 56,66 56,69 26,69",
+   "y:72,28 92,28 92,20 108,34 92,48 92,40 72,40","a:108,62 88,62 88,54 72,68 88,82 88,74 108,74"),
  clock:P(fan(60,52,40,12,"al",0),fan(60,52,30,12,"w",0),"k:58,52 62,52 62,26 58,26","k:60,50 60,54 80,62 82,58","y:54,46 66,46 66,58 54,58",
    "d:50,4 70,4 66,12 54,12")
 };
@@ -185,7 +188,7 @@ function art(name){const m=MOTIFS[name];if(!m)return"";
 /* ---------- data + slides ---------- */
 const app=document.getElementById("app");
 let DATA=null,review=false,auto=!matchMedia("(prefers-reduced-motion:reduce)").matches,timers=[];
-try{review=localStorage.getItem("se-review")==="1";const a=localStorage.getItem("se-auto");if(a!==null)auto=a==="1"}catch(e){}
+review=true;try{const r=localStorage.getItem("se-notes");if(r!==null)review=r==="1";const a=localStorage.getItem("se-auto");if(a!==null)auto=a==="1"}catch(e){}
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const pad=n=>String(n).padStart(2,"0");
 const vars=c=>`--c:${c.color};--bg:${c.bg};--ink2:${c.ink}`;
@@ -211,7 +214,7 @@ function boat(){
   app.innerHTML=`  <header class="dh">${s.intro_image?`<img src="${esc(s.intro_image)}" alt="Cutaway illustration of a canal boat with a wood stove and hot-water tank, a biodigester under the floor, and hammocks">`:""}
     <div><span class="eyebrow">Project · Canal boat</span><h1>Dream <span>Boat</span></h1><p>${esc(s.tagline)}</p>
     <div class="ctrl"><button class="pill" id="auto" aria-pressed="${auto}">${auto?"❚❚ Pause slides":"▶ Play slides"}</button>
-      <label class="toggle"><input type="checkbox" id="rev" ${review?"checked":""}>Fact-check notes</label></div>
+      <label class="toggle"><input type="checkbox" id="rev" ${review?"checked":""}>Fact-check notes &amp; gotchas</label></div>
     <p class="small" style="font-size:13px">Version ${esc(s.version)} · ${esc(s.status)}</p></div></header>
   ${DATA.carousels.map(c=>`<section class="row" style="${vars(c)}" id="row-${esc(c.id)}" aria-label="${esc(c.title)}">
     <div class="rhead"><div><h2>${esc(c.title)}</h2><p>${esc(c.short)}</p></div>
@@ -219,17 +222,16 @@ function boat(){
       <button class="arrow" data-d="-1" aria-label="Previous slide">‹</button><button class="arrow" data-d="1" aria-label="Next slide">›</button></div></div>
     <div class="track" tabindex="0">${c.slides.map((sl,i)=>`<div class="cell">${slideHTML(c,sl,i,c.slides.length)}
       <a class="save" href="/dream-boat/png/${esc(c.id)}/${esc(c.id)}-${pad(i+1)}.png" download>Save PNG ↓</a>
-      ${sl.verify?`<div class="note" ${review?"":"hidden"}><b>To verify</b>${esc(sl.verify)}</div>`:""}</div>`).join("")}</div>
-    <div class="prog"><i></i></div></section>`).join("")}
+      ${sl.verify?`<div class="note" ${review?"":"hidden"}><b>Fact-check · gotcha</b>${esc(sl.verify)}</div>`:""}</div>`).join("")}</div></section>`).join("")}
   ${footer()}`;
   
-  document.getElementById("rev").onchange=e=>{review=e.target.checked;try{localStorage.setItem("se-review",review?"1":"0")}catch(x){}
+  document.getElementById("rev").onchange=e=>{review=e.target.checked;try{localStorage.setItem("se-notes",review?"1":"0")}catch(x){}
     document.querySelectorAll(".note").forEach(el=>el.hidden=!review)};
   const ab=document.getElementById("auto");
   ab.onclick=()=>{auto=!auto;ab.setAttribute("aria-pressed",auto);ab.textContent=auto?"❚❚ Pause slides":"▶ Play slides";try{localStorage.setItem("se-auto",auto?"1":"0")}catch(x){}};
   const smooth=!matchMedia("(prefers-reduced-motion:reduce)").matches;
   document.querySelectorAll(".row").forEach((row,ri)=>{
-    const track=row.querySelector(".track"),cells=[...track.children],n=cells.length,num=row.querySelector(".n"),bar=row.querySelector(".prog i");
+    const track=row.querySelector(".track"),cells=[...track.children],n=cells.length,num=row.querySelector(".n");let prog=0;
     let cur=0,held=0,visible=false,t0=performance.now()+ri*1400;
     const go=k=>{k=(k+n)%n;track.scrollTo({left:cells[k].offsetLeft-track.offsetLeft,behavior:smooth?"smooth":"auto"})};
     const upd=()=>{let best=0,bd=1e9;cells.forEach((el,i)=>{const d=Math.abs(el.offsetLeft-track.offsetLeft-track.scrollLeft);if(d<bd){bd=d;best=i}});
@@ -237,6 +239,12 @@ function boat(){
     track.addEventListener("scroll",()=>requestAnimationFrame(upd),{passive:true});
     const hold=()=>{held=performance.now()+7000;t0=held};
     ["pointerdown","wheel","touchstart","keydown"].forEach(ev=>track.addEventListener(ev,hold,{passive:true}));
+    let dx=null,sl0=0,c0=0,moved=false;
+    track.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse"||e.button!==0)return;dx=e.clientX;sl0=track.scrollLeft;c0=cur;moved=false});
+    addEventListener("pointermove",e=>{if(dx===null)return;const d=e.clientX-dx;if(!moved&&Math.abs(d)>5){moved=true;track.classList.add("drag")}if(moved){track.scrollLeft=sl0-d;hold()}});
+    addEventListener("pointerup",e=>{if(dx===null)return;const d=e.clientX-dx;dx=null;if(!moved)return;
+      track.classList.remove("drag");const step=Math.abs(d)>40?(d<0?1:-1):0;go(Math.max(0,Math.min(n-1,c0+step)))});
+    track.addEventListener("click",e=>{if(moved){e.preventDefault();e.stopPropagation();moved=false}},true);
     track.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();go(cur+1)}if(e.key==="ArrowLeft"){e.preventDefault();go(cur-1)}});
     row.querySelectorAll(".arrow").forEach(b=>b.onclick=()=>{hold();go(cur+ +b.dataset.d)});
     let hover=false;row.addEventListener("mouseenter",()=>hover=true);row.addEventListener("mouseleave",()=>hover=false);
@@ -244,7 +252,7 @@ function boat(){
     const DWELL=4200;
     const tick=now=>{if(!row.isConnected)return;
       const paused=!auto||hover||!visible||document.hidden||now<held||row.contains(document.activeElement);
-      if(paused){t0=now-(bar._p||0)*DWELL}else{const p=Math.min(1,(now-t0)/DWELL);bar._p=p;bar.style.width=(p*100)+"%";if(p>=1){t0=now;bar._p=0;go(cur+1)}}
+      if(paused){t0=now-prog*DWELL}else{prog=Math.min(1,(now-t0)/DWELL);if(prog>=1){t0=now;prog=0;go(cur+1)}}
       requestAnimationFrame(tick)};
     requestAnimationFrame(tick);
   });

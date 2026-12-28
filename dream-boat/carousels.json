@@ -2,7 +2,7 @@
   "site": {
     "title": "Dream Boat",
     "tagline": "Three ideas for a warmer, cleaner, more sociable canal boat. One idea per carousel, one point per slide.",
-    "version": "0.3",
+    "version": "0.4",
     "status": "draft",
     "credit": "Envisioned with the help of the imagination",
     "editing_notes": "All text lives in this file. Add, remove or reorder slides freely. Carousel colours: color (accent), bg (slide background), ink (text). Slide types: cover, point, stat, flow, caution. Optional fields: body, stat {value, unit, label}, flow [steps], verify (fact-check note shown only in review mode), image. Carousels are deliberately unnumbered until their order is decided. Each non-cover slide has an \"art\" key naming a low-poly SVG motif drawn in index.html (MOTIFS).",
@@ -25,7 +25,8 @@
           "type": "point",
           "title": "One fire, three jobs",
           "body": "The wood stove cooks dinner, warms the cabin and heats a tank of water, all from the same logs.",
-          "art": "stove"
+          "art": "stove",
+          "verify": "In summer you won't want the stove lit, so you still need a second way to cook and heat water, such as solar or a gas hob."
         },
         {
           "type": "point",
@@ -73,6 +74,13 @@
           "art": "shower"
         },
         {
+          "type": "point",
+          "title": "The water steals from the room",
+          "body": "Every kilowatt that goes into the water is a kilowatt that doesn't warm the cabin. Pick a stove big enough to do both jobs.",
+          "art": "thermo",
+          "verify": "Check the maker's rated output split between room and boiler. A boiler that keeps the firebox cool can also cause tar and soot build-up in the flue."
+        },
+        {
           "type": "caution",
           "title": "Never seal it",
           "body": "A stove water loop must always have an open vent and a heat-dump radiator. Sealed, it can boil and burst. Fit CO and smoke alarms too.",
@@ -90,7 +98,8 @@
             "Cabin + shower"
           ],
           "body": "Stove → hot water → stored warmth.",
-          "art": "loop"
+          "art": "loop",
+          "verify": "Every step loses some heat. Insulate the pipes and the tank, or the heat battery leaks into places you don't need it."
         }
       ],
       "bg": "#FFE9D9",
@@ -112,7 +121,8 @@
           "type": "point",
           "title": "Waste in, gas out",
           "body": "Toilet waste and kitchen scraps go into a sealed tank. Microbes break them down and give off gas you can cook with.",
-          "art": "digester"
+          "art": "digester",
+          "verify": "Bleach and strong toilet cleaners can kill the microbes. Large amounts of oil or citrus can upset a small digester."
         },
         {
           "type": "point",
@@ -134,6 +144,13 @@
           "body": "The microbes work best at about body temperature. Put the tank next to the stove's hot-water store to keep it warm.",
           "verify": "Mesophilic range about 30–40 °C. Gas output drops sharply when cold.",
           "art": "thermo"
+        },
+        {
+          "type": "point",
+          "title": "Heavy, so keep it low",
+          "body": "Water weighs a kilo a litre, so a 500-litre digester weighs about half a tonne. Mount it low and near the middle so the boat sits level.",
+          "art": "weight",
+          "verify": "Size the digester from the daily feed and how long the waste must stay in it, then check trim and ballast with a boat builder."
         },
         {
           "type": "caution",
@@ -167,7 +184,8 @@
             "Hob"
           ],
           "body": "Poo → biodigester → biogas.",
-          "art": "loop"
+          "art": "loop",
+          "verify": "A small digester takes weeks to get going and needs steady daily feeding. It is a living system, not an appliance."
         }
       ],
       "bg": "#E7F4D6",
@@ -189,7 +207,8 @@
           "type": "point",
           "title": "Beds for a few, room for many",
           "body": "Proper beds for four to six people every night. On party nights, hammocks make room for more, and they pack into one drawer afterwards.",
-          "art": "beds"
+          "art": "beds",
+          "verify": "How many people may sleep aboard depends on escape routes, smoke alarms and, for paid stays, licensing. 'Room for many' is a goal to check, not a given."
         },
         {
           "type": "point",
@@ -202,7 +221,8 @@
           "type": "point",
           "title": "Fix into the steel",
           "body": "Weld or bolt the fixing points to the hull's steel frames or a ceiling rail. Never screw them into wood panelling.",
-          "art": "hook"
+          "art": "hook",
+          "verify": "Welding on a fitted-out boat can scorch or ignite the insulation and linings behind the steel. Use someone who knows boats, or fit the rail before the fit-out."
         },
         {
           "type": "stat",
@@ -231,10 +251,18 @@
           "art": "door"
         },
         {
+          "type": "caution",
+          "title": "Twelve people need air",
+          "body": "Twelve sleepers breathe out litres of water overnight, and the stove needs air too. Keep the fixed vents open and fit a CO alarm.",
+          "art": "vent",
+          "verify": "A sleeping adult gives off very roughly 0.3 litres of moisture a night, so about 4 litres for twelve. Boat Safety Scheme rules require permanent ventilation where there is a stove: check the current requirement."
+        },
+        {
           "type": "point",
           "title": "Two minutes to rig",
           "body": "Hammocks, straps and blankets live in one drawer. Clip them in for the night and stow them by breakfast.",
-          "art": "clock"
+          "art": "clock",
+          "verify": "Two minutes is a target, not a measurement. Time it on the first trial night."
         },
         {
           "type": "flow",
@@ -247,7 +275,8 @@
             "Drawer"
           ],
           "body": "Up to about 12 guests, then back to a home.",
-          "art": "loop"
+          "art": "loop",
+          "verify": "About 12 guests is a target. It holds only if the ventilation, escape-route and alarm checks pass."
         }
       ],
       "bg": "#FFE3EF",
